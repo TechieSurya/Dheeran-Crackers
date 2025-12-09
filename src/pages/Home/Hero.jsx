@@ -11,21 +11,21 @@ const Hero = () => {
         {
             id: 1,
             bgImage: image4,
-            title: '🎆 Light Up Your Celebrations',
+            title: 'Light Up Your Celebrations',
             subtitle: 'Premium Quality Crackers for Memorable Moments',
             gradient: 'from-purple-900/80 via-pink-900/60 to-orange-900/80'
         },
         {
             id: 2,
             bgImage: image2,
-            title: '✨ New Arrivals 2026',
+            title: 'New Arrivals 2026',
             subtitle: 'Explore Our Latest Festive Collection',
             gradient: 'from-blue-900/80 via-purple-900/60 to-pink-900/80'
         },
         {
             id: 3,
             bgImage: image3,
-            title: '🎉 Festival Special Offers',
+            title: 'Festival Special Offers',
             subtitle: 'Celebrate with Exclusive Deals & Combos',
             gradient: 'from-orange-900/80 via-red-900/60 to-pink-900/80'
         }
@@ -47,7 +47,6 @@ const Hero = () => {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            {/* Animated Background Particles */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 {[...Array(20)].map((_, i) => (
                     <div
@@ -66,80 +65,56 @@ const Hero = () => {
             {slides.map((slide, index) => (
                 <div
                     key={slide.id}
-                    className={`absolute w-full h-full flex items-center justify-center 
-                    transition-all duration-1000 bg-cover bg-center ${index === currentSlide ? 'opacity-100 z-20 scale-100' : 'opacity-0 z-0 scale-105'
+                    className={`absolute w-full h-full flex items-center justify-center transition-all duration-1000 bg-cover bg-center ${index === currentSlide ? 'opacity-100 z-20 scale-100' : 'opacity-0 z-0 scale-105'
                         }`}
                     style={{
                         backgroundImage: `url(${slide.bgImage})`
                     }}
                 >
-                    {/* Gradient Overlay with Animation */}
                     <div className={`absolute inset-0 bg-gradient-to-br ${slide.gradient} animate-gradient-shift`} />
 
-                    {/* Content */}
                     <div className={`relative text-center text-white max-w-[900px] px-6 z-30 transition-all duration-700 ${index === currentSlide ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
                         }`}>
-                        <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-extrabold mb-6 
-                        bg-gradient-to-r from-white via-yellow-200 to-orange-300 bg-clip-text text-transparent
-                        drop-shadow-2xl leading-tight animate-slide-up">
+                        <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-extrabold mb-6 bg-gradient-to-r from-white via-yellow-200 to-orange-300 bg-clip-text text-transparent drop-shadow-2xl leading-tight animate-slide-up">
                             {slide.title}
                         </h1>
-                        <p className="text-[clamp(1.1rem,2.5vw,1.5rem)] mb-10 font-light tracking-wide
-                        drop-shadow-lg animate-slide-up-delay">
+                        <p className="text-[clamp(1.1rem,2.5vw,1.5rem)] mb-10 font-light tracking-wide drop-shadow-lg animate-slide-up-delay">
                             {slide.subtitle}
                         </p>
 
                         <div className="flex gap-5 justify-center flex-wrap animate-fade-in-delay">
-                            <button className="group relative px-10 py-4 bg-gradient-to-r from-orange-500 to-red-600
-                            text-white font-bold text-lg rounded-full overflow-hidden
-                            shadow-2xl hover:shadow-orange-500/50 transition-all duration-300
-                            hover:scale-105 active:scale-95 cursor-pointer">
+                            <button className="group relative px-10 py-2 bg-gradient-to-r from-orange-500
+                             to-red-600 text-white font-bold text-lg rounded-full overflow-hidden
+                              shadow-2xl hover:shadow-orange-500/50 transition-all duration-300 
+                              hover:scale-105 active:scale-95 cursor-pointer">
                                 <span className="relative z-10">Shop Now</span>
-                                <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-orange-500 
-                                opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                <div className="absolute inset-0 bg-gradient-to-r from-red-600 
+                                to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                             </button>
-                            <button className="group relative px-10 py-4 border-2 border-white/80 text-white 
-                            font-bold text-lg rounded-full backdrop-blur-sm bg-white/10
-                            hover:bg-white hover:text-gray-900 transition-all duration-300
-                            hover:scale-105 active:scale-95 cursor-pointer shadow-xl">
+                            <button className="group relative px-10 py-2 border-2 border-white/80 text-white font-bold text-lg rounded-full backdrop-blur-sm bg-white/10 hover:bg-white hover:text-gray-900 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-xl">
                                 Explore More
                             </button>
                         </div>
                     </div>
-
-                    {/* Decorative Floating Elements 
-                    <div className="absolute top-20 right-20 text-6xl animate-bounce-slow opacity-70">🎆</div>
-                    <div className="absolute bottom-32 left-20 text-5xl animate-bounce-slow opacity-60"
-                        style={{ animationDelay: '1s' }}>✨</div>*/}
                 </div>
             ))}
 
-            {/* Modern Navigation Buttons */}
             <button
-                onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
-                className="absolute top-1/2 left-8 -translate-y-1/2 w-14 h-14 
-                rounded-full bg-white/20 backdrop-blur-md text-white text-2xl
-                hover:bg-white/30 hover:scale-110 transition-all duration-300 z-50
-                border border-white/30 shadow-xl cursor-pointer flex items-center justify-center
-                group"
-            >
-                <span className="group-hover:-translate-x-1 transition-transform duration-300">‹</span>
-            </button>
+    onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
+    className="hidden md:flex absolute top-1/2 left-4 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white text-2xl hover:bg-white/30 hover:scale-110 transition-all duration-300 z-50 border border-white/30 shadow-xl cursor-pointer items-center justify-center group"
+>
+    <span className="group-hover:-translate-x-1 transition-transform duration-300">‹</span>
+</button>
 
-            <button
-                onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
-                className="absolute top-1/2 right-8 -translate-y-1/2 w-14 h-14 
-                rounded-full bg-white/20 backdrop-blur-md text-white text-2xl
-                hover:bg-white/30 hover:scale-110 transition-all duration-300 z-50
-                border border-white/30 shadow-xl cursor-pointer flex items-center justify-center
-                group"
-            >
-                <span className="group-hover:translate-x-1 transition-transform duration-300">›</span>
-            </button>
+<button
+    onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
+    className="hidden md:flex absolute top-1/2 right-4 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white text-2xl hover:bg-white/30 hover:scale-110 transition-all duration-300 z-50 border border-white/30 shadow-xl cursor-pointer items-center justify-center group"
+>
+    <span className="group-hover:translate-x-1 transition-transform duration-300">›</span>
+</button>
 
-            {/* Enhanced Dot Indicators */}
-            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-50 
-            bg-black/30 backdrop-blur-md px-6 py-3 rounded-full border border-white/20">
+
+            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-50 bg-black/30 backdrop-blur-md px-6 py-3 rounded-full border border-white/20">
                 {slides.map((_, index) => (
                     <button
                         key={index}
@@ -151,16 +126,6 @@ const Hero = () => {
                     />
                 ))}
             </div>
-
-            {/* Scroll Down Indicator 
-            <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-40 animate-bounce">
-                <div className="text-white text-sm font-light tracking-widest flex flex-col items-center gap-2">
-                    <span>SCROLL DOWN</span>
-                    <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center pt-2">
-                        <div className="w-1 h-2 bg-white rounded-full animate-scroll-down" />
-                    </div>
-                </div>
-            </div>*/}
 
             <style jsx>{`
                 @keyframes float {

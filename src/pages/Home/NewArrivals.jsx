@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { Star } from "lucide-react";
-import image3 from '../../assets/fireworks.png';
-import firecracker from '../../assets/firecracker.png';
-import image6 from '../../assets/firecracker.png';
+import image3 from "../../assets/fireworks.png";
+import firecracker from "../../assets/firecracker.png";
 
 const products = [
   { id: 1, name: "Sky Shot Rockets", price: "₹999", img: image3 },
@@ -14,77 +13,43 @@ const products = [
 ];
 
 const NewArrivals = () => {
-  /* ---------- MOBILE: 1 CARD PER SLIDE ---------- */
   const [mobileCurrent, setMobileCurrent] = useState(0);
-
-  const mobilePrev = () => {
-    setMobileCurrent((c) => (c === 0 ? products.length - 1 : c - 1));
-  };
-
-  const mobileNext = () => {
-    setMobileCurrent((c) => (c === products.length - 1 ? 0 : c + 1));
-  };
-
-  /* ---------- DESKTOP: 3 CARDS VISIBLE, STEP = 1 CARD ---------- */
   const [desktopCurrent, setDesktopCurrent] = useState(0);
-  const visibleDesktopCards = 3; // 3 cards shown at a time
-  const maxDesktopStart =
-    products.length > visibleDesktopCards
-      ? products.length - visibleDesktopCards
-      : 0;
 
-  const desktopPrev = () => {
-    if (maxDesktopStart === 0) return; // nothing to slide
-    setDesktopCurrent((c) => (c === 0 ? maxDesktopStart : c - 1));
-  };
+  const visibleDesktop = 3;
+  const maxStart =
+    products.length > visibleDesktop ? products.length - visibleDesktop : 0;
 
-  const desktopNext = () => {
-    if (maxDesktopStart === 0) return;
-    setDesktopCurrent((c) => (c === maxDesktopStart ? 0 : c + 1));
-  };
+  const mobilePrev = () =>
+    setMobileCurrent((c) => (c === 0 ? products.length - 1 : c - 1));
+  const mobileNext = () =>
+    setMobileCurrent((c) => (c === products.length - 1 ? 0 : c + 1));
 
-  const desktopStepPercent = 100 / visibleDesktopCards; // 33.333%
+  const desktopPrev = () =>
+    setDesktopCurrent((c) => (c === 0 ? maxStart : c - 1));
+
+  const desktopNext = () =>
+    setDesktopCurrent((c) => (c === maxStart ? 0 : c + 1));
+
+  const stepPercent = 100 / visibleDesktop;
 
   return (
-    <section className="relative py-20 px-6 bg-gradient-to-br from-primary via-purple-900 to-gold overflow-hidden">
-      {/* Animated Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-purple-800/30 via-pink-800/20 to-orange-800/30 animate-gradient-shift" />
-
-      {/* Glowing Particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(30)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-yellow-300 rounded-full animate-particle-float"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${4 + Math.random() * 6}s`,
-              boxShadow: '0 0 10px rgba(253, 224, 71, 0.8)'
-            }}
-          />
-        ))}
-      </div>
-
+    <section className="relative py-20 px-6 bg-gradient-to-b from-orange-50 to-white overflow-hidden">
       <div className="max-w-7xl mx-auto text-center relative z-10">
-        {/* Header */}
-        <span className="inline-block text-sm tracking-widest text-yellow-300 
-          bg-gradient-to-r from-yellow-500/20 to-orange-500/20 px-6 py-3 rounded-full font-bold
-          border-2 border-yellow-500/50 shadow-lg shadow-yellow-500/30 mb-6 animate-glow">
-          🆕 NEW ARRIVALS
+        <span className="inline-block text-sm tracking-widest text-orange-700 bg-orange-100 px-6 py-2
+         rounded-full font-semibold shadow-md border border-orange-300">
+          NEW ARRIVALS
         </span>
 
-        <h2 className="text-5xl md:text-6xl font-extrabold text-white mb-4
-        bg-gradient-to-r from-yellow-200 via-orange-300 to-yellow-200 bg-clip-text text-transparent
-        drop-shadow-2xl leading-tight">
-          Fresh Stock Just Arrived 🎆
+        <h2 className="text-4xl md:text-5xl font-extrabold text-orange-800 mt-4">
+          Fresh Stock Just Arrived
         </h2>
-        <p className="text-gray-300 text-xl mt-3 font-light">
-          Explore the latest festive fireworks now in store!
+
+        <p className="text-gray-600 text-lg mt-3">
+          Explore the latest premium products available now
         </p>
 
-        {/* ================= MOBILE SLIDER (1 CARD) ================= */}
+        {/* Mobile Slider */}
         <div className="relative mt-12 md:hidden">
           <div className="overflow-hidden">
             <div
@@ -93,180 +58,135 @@ const NewArrivals = () => {
             >
               {products.map((item) => (
                 <div key={item.id} className="w-full flex-shrink-0 px-1">
-                  <div
-                    className="group relative bg-gradient-to-br from-slate-800 to-slate-900 p-10 rounded-2xl 
-                    shadow-2xl border-2 border-yellow-500/30 hover:border-yellow-400
-                    transition-all duration-300 hover:-translate-y-2 overflow-hidden"
-                  >
-                    {/* Card Glow Effect */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 to-orange-500/10 
-                    opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
-
-                    <img src={item.img} alt={item.name} className="relative z-10 w-28 mx-auto mb-6 
-                    group-hover:scale-110 transition-transform duration-300 drop-shadow-2xl" />
-
-                    <h3 className="relative z-10 text-xl font-bold text-white mb-2">{item.name}</h3>
-
-                    <div className="relative z-10 flex justify-center gap-1 text-yellow-400 my-3">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={18} fill="#FBBF24" />
-                      ))}
-                    </div>
-
-                    <p className="relative z-10 text-yellow-400 text-2xl font-extrabold mb-5">
-                      {item.price}
-                    </p>
-
-                    <button className="relative z-10 w-full py-3 rounded-xl font-bold text-slate-900
-                     bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-orange-500 hover:to-yellow-400
-                     transition-all cursor-pointer shadow-xl hover:shadow-yellow-500/50 hover:scale-105
-                     active:scale-95">
-                      Buy Now
-                    </button>
-                  </div>
+                  <ProductCard item={item} />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Mobile arrows */}
+          {/* Arrows */}
           <button
             onClick={mobilePrev}
-            className="absolute left-2 top-1/2 -translate-y-1/2 cursor-pointer
-            bg-yellow-500 text-black w-10 h-10 rounded-full flex items-center justify-center 
-            shadow-xl hover:bg-yellow-400 hover:scale-110 transition-all duration-300 font-bold"
+            className="absolute left-3 top-1/2 -translate-y-1/2 bg-orange-500 text-white w-10 h-10 rounded-full shadow-lg hover:bg-orange-400 transition"
           >
             ❮
           </button>
 
           <button
             onClick={mobileNext}
-            className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer
-            bg-yellow-500 text-black w-10 h-10 rounded-full flex items-center justify-center 
-            shadow-xl hover:bg-yellow-400 hover:scale-110 transition-all duration-300 font-bold"
+            className="absolute right-3 top-1/2 -translate-y-1/2 bg-orange-500 text-white w-10 h-10 rounded-full shadow-lg hover:bg-orange-400 transition"
           >
             ❯
           </button>
 
-          {/* Mobile dots */}
           <div className="flex justify-center gap-2 mt-6">
             {products.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setMobileCurrent(i)}
-                className={`h-2.5 rounded-full transition-all duration-300 ${mobileCurrent === i ? "w-8 bg-yellow-400 shadow-lg shadow-yellow-400/50" : "w-2.5 bg-gray-500"
-                  }`}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  mobileCurrent === i
+                    ? "w-8 bg-orange-500"
+                    : "w-2.5 bg-gray-400"
+                }`}
               />
             ))}
           </div>
         </div>
 
-        {/* ================= DESKTOP SLIDER (3 CARDS, STEP 1) ================= */}
+        {/* Desktop Slider */}
         <div className="relative mt-14 hidden md:block">
           <div className="overflow-hidden">
             <div
-              className="flex transition-transform duration-500 mt-5"
+              className="flex transition-transform duration-500"
               style={{
-                transform: `translateX(-${desktopCurrent * desktopStepPercent
-                  }%)`,
+                transform: `translateX(-${desktopCurrent * stepPercent}%)`,
               }}
             >
               {products.map((item) => (
-                <div
-                  key={item.id}
-                  className="w-full md:w-1/3 flex-shrink-0 px-4"
-                >
-                  <div
-                    className="group relative bg-gradient-to-br from-slate-800 to-slate-900 p-10 rounded-2xl 
-                    shadow-2xl border-2 border-yellow-500/30 hover:border-yellow-400
-                    transition-all duration-300 hover:-translate-y-2 overflow-hidden"
-                  >
-                    {/* Card Glow Effect */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 to-orange-500/10 
-                    opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
-
-                    <img src={item.img} alt={item.name} className="relative z-10 w-28 mx-auto mb-6 
-                    group-hover:scale-110 transition-transform duration-300 drop-shadow-2xl" />
-
-                    <h3 className="relative z-10 text-xl font-bold text-white mb-2">{item.name}</h3>
-
-                    <div className="relative z-10 flex justify-center gap-1 text-yellow-400 my-3">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={18} fill="#FBBF24" />
-                      ))}
-                    </div>
-
-                    <p className="relative z-10 text-yellow-400 text-2xl font-extrabold mb-5">
-                      {item.price}
-                    </p>
-
-                    <button className="relative z-10 w-full py-3 rounded-xl font-bold text-slate-900
-                     bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-orange-500 hover:to-yellow-400
-                     transition-all cursor-pointer shadow-xl hover:shadow-yellow-500/50 hover:scale-105
-                     active:scale-95">
-                      Buy Now
-                    </button>
-                  </div>
+                <div key={item.id} className="w-full md:w-1/3 flex-shrink-0 px-4">
+                  <ProductCard item={item} />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Desktop arrows */}
           <button
             onClick={desktopPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2  cursor-pointer
-            bg-yellow-500 text-black w-12 h-12 rounded-full items-center justify-center shadow-2xl flex
-            hover:bg-yellow-400 hover:scale-110 transition-all duration-300 font-bold"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 bg-orange-500 text-white w-12 h-12 rounded-full shadow-xl hover:bg-orange-400 transition"
           >
             ❮
           </button>
 
           <button
             onClick={desktopNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 cursor-pointer
-            bg-yellow-500 text-black w-12 h-12 rounded-full items-center justify-center shadow-2xl flex
-            hover:bg-yellow-400 hover:scale-110 transition-all duration-300 font-bold"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 bg-orange-500 text-white w-12 h-12 rounded-full shadow-xl hover:bg-orange-400 transition"
           >
             ❯
           </button>
 
-          {/* Desktop dots (positions, not products) */}
           <div className="flex justify-center gap-2 mt-8">
-            {Array.from({ length: maxDesktopStart + 1 }).map((_, i) => (
+            {Array.from({ length: maxStart + 1 }).map((_, i) => (
               <button
                 key={i}
                 onClick={() => setDesktopCurrent(i)}
-                className={`h-3 rounded-full transition-all duration-300
-                   cursor-pointer ${desktopCurrent === i ? "w-10 bg-yellow-400 shadow-lg shadow-yellow-400/50" : "w-3 bg-gray-500"
-                  }`}
+                className={`h-3 rounded-full transition-all duration-300 ${
+                  desktopCurrent === i
+                    ? "w-10 bg-orange-500"
+                    : "w-3 bg-gray-400"
+                }`}
               />
             ))}
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes gradient-shift {
-          0%, 100% { opacity: 0.3; }
-          50% { opacity: 0.5; }
-        }
-        @keyframes particle-float {
-          0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
-          10% { opacity: 1; }
-          90% { opacity: 1; }
-          100% { transform: translateY(-100vh) translateX(${Math.random() * 100 - 50}px); opacity: 0; }
-        }
-        @keyframes glow {
-          0%, 100% { box-shadow: 0 0 20px rgba(234, 179, 8, 0.3); }
-          50% { box-shadow: 0 0 40px rgba(234, 179, 8, 0.6); }
-        }
-        .animate-gradient-shift { animation: gradient-shift 4s ease-in-out infinite; }
-        .animate-particle-float { animation: particle-float linear infinite; }
-        .animate-glow { animation: glow 2s ease-in-out infinite; }
-      `}</style>
     </section>
   );
 };
+
+const ProductCard = ({ item }) => {
+  return (
+    <div className="group bg-white p-8 rounded-2xl shadow-lg border border-orange-200 
+    hover:border-orange-400 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+      <div className="w-full h-40 flex items-center justify-center mb-6">
+        <img
+          src={item.img}
+          alt={item.name}
+          className="w-28 h-28 object-contain transition-transform duration-300 
+          group-hover:scale-110"
+        />
+      </div>
+
+      <h3 className="text-xl font-semibold text-gray-800 mb-2">
+        {item.name}
+      </h3>
+
+      <div className="flex justify-center gap-1 text-yellow-400 my-3">
+        {[...Array(5)].map((_, i) => (
+          <Star key={i} size={18} fill="#FACC15" />
+        ))}
+      </div>
+
+      <p className="text-orange-600 text-2xl font-bold mb-5">{item.price}</p>
+
+      {/* 👉 Updated Button */}
+      <button
+        className="group/btn relative px-10 py-2 
+        bg-gradient-to-r from-[#EA580C] to-[#D4AF37]
+        text-white rounded-xl text-base font-bold hover:shadow-xl 
+        hover:shadow-amber-300/60 transition-all duration-300 
+        overflow-hidden active:scale-95 cursor-pointer"
+      >
+        <span className="relative z-10">Buy Now</span>
+        <div
+          className="absolute inset-0 bg-gradient-to-r 
+          from-[#D4AF37] to-[#EA580C] opacity-0 
+          group-hover/btn:opacity-100 transition-opacity duration-300"
+        />
+      </button>
+    </div>
+  );
+};
+
 
 export default NewArrivals;

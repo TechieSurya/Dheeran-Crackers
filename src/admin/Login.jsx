@@ -41,7 +41,7 @@ export default function Login() {
             <UserIcon className="w-5 opacity-60" />
             <input
               type="email"
-              placeholder="admin@crackers.com"
+              placeholder="new@crackers.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="bg-transparent outline-none flex-1 text-white placeholder-white/50"

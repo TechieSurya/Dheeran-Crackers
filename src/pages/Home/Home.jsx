@@ -7,7 +7,7 @@ import Safety from "./Safety";
 import Testimonials from "./Testimonials";
 import Footer from "../../components/Footer";
 import NewArrivals from "./NewArrivals";
-
+ 
 const Home = () => {
   return (
     <div style={{ width: "100%", overflowX: "hidden" }}>
