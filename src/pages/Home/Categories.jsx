@@ -1,156 +1,99 @@
 import React from "react";
-import { Rocket, Gift, Star, Boxes, Flame, Sparkles } from "lucide-react";
-import image6 from "../../assets/image6.png";
-import banner from "../../assets/banner.jpg";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/pagination";
+
+import img1 from "../../assets/daytime.jfif";
+import img5 from "../../assets/giftbox.jfif";
+import img6 from "../../assets/familypack.jfif";
+import img2 from "../../assets/nighttime.jfif";
+import img3 from "../../assets/kids.jfif";
+import img4 from "../../assets/sparklers.jfif";
 
 const categories = [
-  {
-    id: 1,
-    name: "Sparklers",
-    count: "25+ Items",
-    type: "image",
-    icon: image6,
-  },
-  {
-    id: 2,
-    name: "Rockets",
-    count: "30+ Items",
-    type: "icon",
-    icon: Rocket,
-  },
-  {
-    id: 3,
-    name: "Flower Pots",
-    count: "20+ Items",
-    type: "icon",
-    icon: Flame,
-  },
-  {
-    id: 4,
-    name: "Gift Boxes",
-    count: "15+ Items",
-    type: "icon",
-    icon: Gift,
-  },
-  {
-    id: 5,
-    name: "Chakkar",
-    count: "18+ Items",
-    type: "icon",
-    icon: Star,
-  },
-  {
-    id: 6,
-    name: "Fancy Crackers",
-    count: "35+ Items",
-    type: "icon",
-    icon: Boxes,
-  },
+  { id: 1, name: "Day Time", img: img1 },
+  { id: 2, name: "Night Time", img: img2 },
+  { id: 3, name: "Kids", img: img3 },
+  { id: 4, name: "Sparklers", img: img4 },
+  { id: 5, name: "Gift Boxes", img: img5 },
+  { id: 6, name: "Family Pack", img: img6 },
 ];
 
-const Categories = () => {
+export default function Categories() {
   return (
-    <section className="bg-slate-50 py-16">
-      {/* TOP: TITLE */}
-      <div className="max-w-6xl mx-auto px-4 text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full 
-        bg-amber-100 text-amber-700 text-xs font-semibold mb-3">
-          <Sparkles size={14} />
-          <span>Festive Crackers Collection</span>
-        </div>
-
-        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-2">
-          Shop by Categories
+    <div
+      className="w-full  px-4 py-16 font-family
+      bg-gradient-to-r from-orange-100 via-yellow-50 to-red-100 
+       shadow-xl border border-red-200"
+    >
+      {/* Title Section */}
+      <div className="text-center mb-8">
+        <h2
+          className="inline-block px-7 py-2 rounded-full text-sm font-bold 
+          shadow-md border border-red-300 bg-red-100/80 
+          uppercase tracking-[0.25em] text-blue-800"
+        >
+          Festive Crackers Collection
         </h2>
-        <p className="text-slate-600 max-w-xl mx-auto text-sm md:text-base">
-          Discover colorful, safe and exciting crackers for every celebration.
+
+        <h3
+          className="text-2xl md:text-4xl font-extrabold mt-3 py-5 
+          bg-gradient-to-r from-red-600 via-red-500 to-yellow-500 
+          bg-clip-text text-transparent drop-shadow-xs"
+        >
+          Shop by Categories
+        </h3>
+
+        <p className="text-gray-700 mt-3 text-md font-medium max-w-3xl mx-auto">
+          Discover Dheeran Crackers’ colorful and safety-tested fireworks, <br />
+          perfect for adding excitement and sparkle to every festive moment.
         </p>
       </div>
 
-      {/* CATEGORY GRID */}
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
-          {categories.map((item) => {
-            const Icon = item.type === "icon" ? item.icon : null;
-
-            return (
+      {/* Slider */}
+      <Swiper
+        modules={[Autoplay, Pagination]}
+        autoplay={{ delay: 1600 }}
+        loop={true}
+        slidesPerView={4}
+        spaceBetween={25}
+        breakpoints={{
+          0: { slidesPerView: 2, pagination: { clickable: true } },
+          640: { slidesPerView: 3 },
+          1024: { slidesPerView: 5 },
+        }}
+      >
+        {categories.map((cat) => (
+          <SwiperSlide key={cat.id}>
+            <div className="flex flex-col items-center gap-2 group">
+              {/* Attractive Circle */}
               <div
-                key={item.id}
-                className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition-shadow duration-200 p-4 flex flex-col items-center text-center cursor-pointer"
+                className="w-24 h-24 rounded-full bg-white/60 backdrop-blur-xl 
+                border border-red-200 shadow-lg transition-all duration-300 
+                group-hover:scale-110 group-hover:shadow-red-300/70 
+                overflow-hidden flex items-center justify-center"
               >
-                {/* Icon */}
-                <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-orange-800 flex items-center justify-center mb-3">
-                  {item.type === "image" ? (
-                    <img
-                      src={item.icon}
-                      alt={item.name}
-                      className="w-10 h-10 object-contain"
-                    />
-                  ) : (
-                    <Icon className="text-white" size={28} />
-                  )}
-                </div>
-
-                {/* Text */}
-                <h3 className="text-xs md:text-sm font-semibold text-slate-900 mb-1">
-                  {item.name}
-                </h3>
-                <p className="text-[11px] md:text-xs text-slate-500">
-                  {item.count}
-                </p>
-
-                <button className="mt-3 text-[11px] md:text-xs font-semibold text-orange-600 hover:text-orange-700">
-                  View All →
-                </button>
+                <img
+                  src={cat.img}
+                  alt={cat.name}
+                  className="w-full h-full object-contain 
+                  transition-all duration-300 group-hover:scale-110"
+                />
               </div>
-            );
-          })}
-        </div>
-      </div>
 
-      {/* BOTTOM BANNER */}
-<div className="max-w-6xl mx-auto px-4 mt-14">
-  <div
-    className="relative rounded-3xl overflow-hidden shadow-2xl h-[250px] md:h-[350px] lg:h-[400px] flex items-center justify-center"
-    style={{
-      backgroundImage: `url(${banner})`,
-      backgroundSize: "cover",
-      backgroundPosition: "center",
-    }}
-  >
-    {/* Overlay */}
-    <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
-
-    {/* CONTENT */}
-    <div className="relative z-10 text-center  px-6 md:px-12 max-w-[600px]">
-      <p className="text-yellow-700 bg-orange-100  px-6 
-          py-2 rounded-full font-bold  inline-block mb-5 shadow-md animate-pulse-slow
-          border border-orange-300 text-xs uppercase tracking-[0.2em]">
-        Limited Time Offer
-      </p>
-
-      <h3 className="text-2xl md:text-4xl font-extrabold text-white mb-3 leading-tight">
-        Diwali Mega Sale
-      </h3>
-
-      <p className="text-sm md:text-lg text-gray-200 mb-6">
-        Get up to{" "}
-        <span className="font-bold text-yellow-400 md:text-2xl">20% OFF</span>{" "}
-        on all categories. Make this Diwali brighter and safer with premium
-        cracker deals.
-      </p>
-
-      <button className="px-8 py-2 bg-gradient-to-r from-yellow-400
-       to-orange-500 text-black font-semibold text-sm md:text-base 
-       rounded-full hover:scale-105 transition-all shadow-xl cursor-pointer">
-        Shop the Offer →
-      </button>
+              {/* Name */}
+              <p
+                className="text-sm font-semibold text-red-700 
+                group-hover:text-red-900 transition-all"
+              >
+                {cat.name}
+              </p>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </div>
-  </div>
-</div>
-
-    </section>
   );
-};
-
-export default Categories;
+}

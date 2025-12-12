@@ -4,6 +4,7 @@ import QualitySafety from './QualitySafety'
 import MissionVision from './MissionVision'
 import CustomerTrust from './CustomerTrust'
 import AboutBanner from './AboutBanner'
+import AboutTestimonial from './AboutTestimonial'
 
 const Aboutpage = () => {
   return (
@@ -13,6 +14,7 @@ const Aboutpage = () => {
       <QualitySafety />
       <MissionVision />
       <CustomerTrust />
+      <AboutTestimonial />
     </div>
   )
 }

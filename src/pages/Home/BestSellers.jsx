@@ -1,8 +1,15 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+
+import image1 from "../../assets/box.jfif";
+import image2 from "../../assets/Img4.jpg";
+import image3 from "../../assets/sky.jpg";
+import image4 from "../../assets/Img2.jpg";
+import image5 from "../../assets/familypack.jfif";
+import image6 from "../../assets/Img2.jpg";
 
 const products = [
   {
@@ -10,8 +17,7 @@ const products = [
     name: "Premium Crackers Combo",
     price: 2499,
     originalPrice: 3499,
-    image:
-      "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=400",
+    image: image1,
     rating: 4.8,
     reviews: 245,
     discount: 29,
@@ -21,8 +27,7 @@ const products = [
     name: "Electric Sparklers Pack",
     price: 299,
     originalPrice: 499,
-    image:
-      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400",
+    image: image2,
     rating: 4.9,
     reviews: 189,
     discount: 40,
@@ -32,8 +37,7 @@ const products = [
     name: "Sky Shot Rockets - 10 Pcs",
     price: 899,
     originalPrice: 1299,
-    image:
-      "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=400",
+    image: image3,
     rating: 4.7,
     reviews: 156,
     discount: 31,
@@ -43,8 +47,7 @@ const products = [
     name: "Flower Pot Deluxe",
     price: 599,
     originalPrice: 799,
-    image:
-      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400",
+    image: image4,
     rating: 4.6,
     reviews: 203,
     discount: 25,
@@ -54,8 +57,7 @@ const products = [
     name: "Diwali Family Gift Box",
     price: 1999,
     originalPrice: 2999,
-    image:
-      "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=400",
+    image: image5,
     rating: 4.9,
     reviews: 312,
     discount: 33,
@@ -65,180 +67,139 @@ const products = [
     name: "Chakkar Special - 6 Pcs",
     price: 449,
     originalPrice: 649,
-    image:
-      "https://images.unsplash.com/photo-1481819613568-3a0f27d3e89d?w=400",
+    image: image6,
     rating: 4.5,
     reviews: 178,
     discount: 31,
   },
 ];
 
-const BestSellers = () => {
-  return (
-    <section className="py-20 bg-gradient-to-b from-white via-amber-50 to-white relative overflow-hidden">
-      {/* subtle background icons 
-      <div className="absolute -top-4 right-10 text-6xl opacity-10 animate-spin-slow">
-        🎆
-      </div>
-      <div
-        className="absolute bottom-0 left-6 text-6xl opacity-10 animate-spin-slow"
-        style={{ animationDelay: "2s" }}
-      >
-        ✨
-      </div>*/}
+export default function BestSellers() {
+  const swiperRef = useRef(null);
 
+  return (
+    <section
+      className="py-20 bg-gradient-to-b from-white via-gray-50 
+    to-white relative overflow-hidden font-family"
+    >
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Heading */}
-        <div className="text-center mb-14">
-          <span className="inline-block px-6 py-2 rounded-full text-sm font-bold mb-4 
-          shadow-sm border border-orange-300 bg-orange-100  uppercase tracking-[0.2em]">
+        <div className="text-center mb-10">
+          <span
+            className="inline-block px-6 py-2 rounded-full text-sm font-bold mb-4 
+            shadow-sm border border-red-300 bg-red-100 uppercase tracking-[0.25em]
+            text-blue-800 "
+          >
             Customer Favorites
           </span>
 
-          <h2 className="text-4xl md:text-5xl py-2 font-extrabold
-           text-orange-800 tracking-tight">
+          <h2
+            className="text-2xl md:text-4xl py-2 font-extrabold tracking-tight
+              bg-gradient-to-r from-red-600 via-red-500 to-yellow-500
+              bg-clip-text text-transparent drop-shadow-md"
+          >
             Best Selling Products
           </h2>
 
-          <p className="text-gray-700 mt-3 text-lg font-medium">
-            Top-rated crackers loved by thousands
+          <p className="text-gray-700 mt-3 text-md font-medium max-w-3xl mx-auto">
+            Experience our highest-demand crackers, known for their premium
+            quality and extraordinary effects. These best-sellers combine
+            safety, brightness, and unbeatable performance to elevate your
+            events. Perfect for Diwali, weddings, parties, and all festive
+            celebrations.
           </p>
         </div>
 
         {/* Slider */}
         <Swiper
           modules={[Pagination, Autoplay]}
-          autoplay={{ delay: 3500, disableOnInteraction: false }}
-          pagination={{ clickable: true }}
-          spaceBetween={25}
-          slidesPerView={1.2}
+          onSwiper={(s) => (swiperRef.current = s)}
+          autoplay={{ delay: 1800, disableOnInteraction: false }}
+          loop={true}
+          spaceBetween={24}
+          slidesPerView={2}
           breakpoints={{
-            640: { slidesPerView: 2.2 },
-            768: { slidesPerView: 3 },
-            1024: { slidesPerView: 4 },
+            0: { slidesPerView: 1 },
+            640: { slidesPerView: 3 },
+            1024: { slidesPerView: 4 }, // desktop: 4 cards
           }}
-          className="pb-12"
+          pagination={{ clickable: true }} // <-- default Swiper pagination (no custom styles)
+          className="pb-10"
         >
           {products.map((product) => (
-            <SwiperSlide key={product.id}>
-              <ProductCard product={product} />
+            <SwiperSlide key={product.id} className="!h-auto">
+              {/* Card */}
+              <div
+                className="bg-white rounded-2xl border border-gray-200 shadow-sm
+                hover:shadow-lg transition-all duration-300 overflow-hidden relative mx-2
+                hover:-translate-y-2 mt-10 mb-10"
+              >
+                {/* Image */}
+                <div className="w-full h-52 bg-gray-100 overflow-hidden relative">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <span
+                    className="absolute top-4 right-4 bg-gradient-to-r from-red-600
+                   to-blue-600 text-white px-3 py-1 rounded-full text-xs 
+                   font-extrabold shadow-lg animate-shimmer"
+                  >
+                    {product.discount}% OFF
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div className="p-4 bg-white">
+                  <h3 className="text-base font-semibold text-gray-900 mb-2 leading-tight">
+                    {product.name}
+                  </h3>
+
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-yellow-600 text-sm">
+                      ⭐ {product.rating}
+                    </span>
+                    <span className="text-blue-500 text-xs">
+                      ({product.reviews})
+                    </span>
+                  </div>
+
+                  <div className="mb-4">
+                    <p className="text-red-600 text-2xl font-extrabold">
+                      ₹{product.price}.00
+                    </p>
+                    <p className="text-gray-400 text-sm line-through">
+                      ₹{product.originalPrice}.00
+                    </p>
+                  </div>
+
+                  <button
+                    className="mt-3 w-full rounded-xl bg-gradient-to-r 
+                    from-red-600 to-red-700 text-white 
+                    text-xs sm:text-sm font-semibold py-2 
+                    hover:from-red-700 hover:to-red-800 
+                    transition-colors shadow-md cursor-pointer"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>
 
-        {/* View all button */}
-        <div className="text-center mt-8">
-          <button className="group relative px-10 py-2 rounded-full text-base 
-          font-bold text-white bg-gradient-to-r from-[#EA580C] to-[#D4AF37]
-           hover:shadow-md hover:shadow-amber-300/40 hover:scale-105 transition-all
-            duration-300 overflow-hidden cursor-pointer">
-            <span className="relative z-10">View All Products →</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#D4AF37] 
-            to-[#EA580C] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        {/* View All Button */}
+        <div className="text-center mt-6">
+          <button
+            className="mt-3 px-10 rounded-xl bg-black text-white 
+              text-xs sm:text-sm font-semibold py-2 
+              hover:bg-blue-900 transition-colors shadow-md cursor-pointer
+              active:bg-red-600"
+          >
+            View All Products →
           </button>
         </div>
-      </div>
-
-      <style jsx>{`
-        @keyframes spin-slow {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-        .animate-spin-slow {
-          animation: spin-slow 22s linear infinite;
-        }
-      `}</style>
-    </section>
-  );
-};
-
-const ProductCard = ({ product }) => {
-  const filled = "⭐".repeat(Math.floor(product.rating));
-  const empty = "⭐".repeat(5 - Math.floor(product.rating));
-
-  return (
-    <div className="group bg-white rounded-2xl overflow-hidden shadow-lg border border-amber-100 hover:border-amber-400 hover:shadow-2xl transition-all duration-300 mb-10 hover:-translate-y-2 relative">
-      {/* warm glow on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#EA580C] via-[#D97706] to-[#D4AF37] opacity-0 group-hover:opacity-10 blur-2xl transition-opacity duration-300 -z-10" />
-
-      {/* Image area */}
-      <div className="relative w-full h-56 bg-amber-50 overflow-hidden">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-
-        {/* Discount chip */}
-        <span className="absolute top-4 right-4 bg-gradient-to-r from-[#EA580C] to-[#D4AF37] text-white px-3 py-1 rounded-full text-xs font-extrabold shadow-lg animate-shimmer">
-          {product.discount}% OFF
-        </span>
-
-        {/* Hover overlay 
-        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-          <button className="px-6 py-2 bg-white text-[#7C2D12] font-semibold rounded-full transform scale-90 group-hover:scale-100 transition-transform duration-300">
-            Quick View
-          </button>
-        </div>*/}
-      </div>
-
-      {/* Content */}
-      <div className="p-6 bg-gradient-to-b from-white to-amber-50/40">
-        {/* Rating */}
-        <div className="flex items-center gap-2 mb-3">
-          <span className="text-sm">
-            <span className="text-yellow-400 text-xl leading-none">
-              {filled}
-            </span>
-            <span className="text-gray-300 opacity-70 text-xl leading-none">
-              {empty}
-            </span>
-          </span>
-          <span className="text-sm text-gray-600 font-semibold">
-            ({product.reviews})
-          </span>
-        </div>
-
-        {/* Name */}
-        <h3 className="text-lg font-bold text-gray-900  min-h-[50px] leading-tight
-         group-hover:text-transparent group-hover:bg-gradient-to-r 
-         group-hover:from-[#EA580C] group-hover:to-[#D4AF37] group-hover:bg-clip-text 
-         transition-all duration-300">
-          {product.name}
-        </h3>
-
-        {/* Price */}
-        <div className="flex items-center gap-3 ">
-          <span className="text-2xl font-extrabold bg-gradient-to-r from-[#EA580C] 
-          to-[#D4AF37] bg-clip-text text-transparent">
-            ₹{product.price}
-          </span>
-          <span className="text-base text-gray-400 line-through font-medium">
-            ₹{product.originalPrice}
-          </span>
-        </div>
-
-        {/* Add to cart */}
-        <div className="flex justify-center">
-  <button
-    className="group/btn relative px-5 py-1 
-    bg-gradient-to-r from-[#EA580C] to-[#D4AF37]
-    text-white rounded-xl text-base font-bold hover:shadow-md hover:shadow-amber-300/40 
-    transition-all duration-300 overflow-hidden active:scale-95 cursor-pointer"
-  >
-    <span className="relative z-10">Add to Cart</span>
-    <div
-      className="absolute inset-0 bg-gradient-to-r from-[#D4AF37] 
-      to-[#EA580C] opacity-0 group-hover/btn:opacity-100 
-      transition-opacity duration-300"
-    />
-  </button>
-</div>
-
       </div>
 
       <style jsx>{`
@@ -255,8 +216,6 @@ const ProductCard = ({ product }) => {
           animation: shimmer 3s linear infinite;
         }
       `}</style>
-    </div>
+    </section>
   );
-};
-
-export default BestSellers;
+}

@@ -35,7 +35,8 @@ const ProductSection = ({ title, products }) => {
     <div className="mb-16">
 
       {/* Section Header with Variant Style */}
-      <div className={`relative bg-gradient-to-r ${variant.bgGradient} rounded-2xl p-6 mb-8 overflow-hidden`}>
+      <div className={`relative bg-gradient-to-r ${variant.bgGradient} 
+      rounded-2xl p-6 mb-8 overflow-hidden`}>
         {/* Decorative Background Pattern */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0" style={{
@@ -53,7 +54,8 @@ const ProductSection = ({ title, products }) => {
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-3xl">{variant.emoji}</span>
-                <h2 className={`text-3xl md:text-4xl font-extrabold bg-gradient-to-r ${variant.gradient} bg-clip-text text-transparent`}>
+                <h2 className={`text-xl md:text-3xl font-extrabold 
+                  bg-gradient-to-r ${variant.gradient} bg-clip-text text-transparent`}>
                   {title}
                 </h2>
               </div>

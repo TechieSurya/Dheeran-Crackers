@@ -32,9 +32,9 @@ const Offers = () => {
     }, []);
 
     const offers = [
-        { id: 1, title: 'Diwali Super Sale', desc: 'Up to 50% OFF on all combos', code: 'DIWALI50', color: '#e74c3c' },
-        { id: 2, title: 'Flash Sale', desc: 'Limited stock available', code: 'FLASH30', color: '#3498db' },
-        { id: 3, title: 'Bulk Discount', desc: 'Get 40% OFF on ₹5000+', code: 'BULK40', color: '#27ae60' }
+        { id: 1, title: 'Diwali Super Sale', desc: 'Up to 50% OFF on all combos', code: 'DIWALI50', color: '#DC2626' },
+        { id: 2, title: 'Flash Sale', desc: 'Limited stock available', code: 'FLASH30', color: '#2563EB' },
+        { id: 3, title: 'Bulk Discount', desc: 'Get 40% OFF on ₹5000+', code: 'BULK40', color: '#B91C1C' }
     ];
 
     return (
@@ -105,7 +105,7 @@ const styles = {
     badge: {
         display: 'inline-block',
         padding: '8px 20px',
-        backgroundColor: '#e74c3c',
+        backgroundColor: '#DC2626',
         color: '#fff',
         borderRadius: '20px',
         fontSize: '14px',

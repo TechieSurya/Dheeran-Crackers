@@ -2,11 +2,11 @@ import React from "react";
 import Hero from "./Hero";
 import Categories from "./Categories";
 import BestSellers from "./BestSellers";
-import Offers from "./Offers";
-import Safety from "./Safety";
 import Testimonials from "./Testimonials";
-import Footer from "../../components/Footer";
-import NewArrivals from "./NewArrivals";
+import NewArrivalsPreview from "./NewArrivalsPreview";
+import OfferBanner from "./OfferBanner";
+import CollectionsByOccasion from "./CollectionsByOccasion";
+
  
 const Home = () => {
   return (
@@ -14,10 +14,11 @@ const Home = () => {
       <Hero />
       <Categories />
       <BestSellers />
-      <NewArrivals />
-      
-      
+      <OfferBanner />
+     <NewArrivalsPreview />
+     <CollectionsByOccasion />
       <Testimonials />
+      
     </div>
   );
 };

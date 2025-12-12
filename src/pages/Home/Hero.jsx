@@ -13,21 +13,21 @@ const Hero = () => {
             bgImage: image4,
             title: 'Light Up Your Celebrations',
             subtitle: 'Premium Quality Crackers for Memorable Moments',
-            gradient: 'from-purple-900/80 via-pink-900/60 to-orange-900/80'
+            gradient: 'from-red-900/80 via-blue-900/60 to-red-800/80'
         },
         {
             id: 2,
             bgImage: image2,
             title: 'New Arrivals 2026',
             subtitle: 'Explore Our Latest Festive Collection',
-            gradient: 'from-blue-900/80 via-purple-900/60 to-pink-900/80'
+            gradient: 'from-blue-900/80 via-red-900/60 to-blue-800/80'
         },
         {
             id: 3,
             bgImage: image3,
             title: 'Festival Special Offers',
             subtitle: 'Celebrate with Exclusive Deals & Combos',
-            gradient: 'from-orange-900/80 via-red-900/60 to-pink-900/80'
+            gradient: 'from-red-900/80 via-blue-900/60 to-red-700/80'
         }
     ];
 
@@ -51,7 +51,7 @@ const Hero = () => {
                 {[...Array(20)].map((_, i) => (
                     <div
                         key={i}
-                        className="absolute w-1 h-1 bg-yellow-400 rounded-full animate-float"
+                        className="absolute w-1 h-1 bg-white rounded-full animate-float"
                         style={{
                             left: `${Math.random() * 100}%`,
                             top: `${Math.random() * 100}%`,
@@ -75,7 +75,7 @@ const Hero = () => {
 
                     <div className={`relative text-center text-white max-w-[900px] px-6 z-30 transition-all duration-700 ${index === currentSlide ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
                         }`}>
-                        <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-extrabold mb-6 bg-gradient-to-r from-white via-yellow-200 to-orange-300 bg-clip-text text-transparent drop-shadow-2xl leading-tight animate-slide-up">
+                        <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-extrabold mb-6 bg-gradient-to-r from-white via-blue-200 to-white bg-clip-text text-transparent drop-shadow-2xl leading-tight animate-slide-up">
                             {slide.title}
                         </h1>
                         <p className="text-[clamp(1.1rem,2.5vw,1.5rem)] mb-10 font-light tracking-wide drop-shadow-lg animate-slide-up-delay">
@@ -83,13 +83,13 @@ const Hero = () => {
                         </p>
 
                         <div className="flex gap-5 justify-center flex-wrap animate-fade-in-delay">
-                            <button className="group relative px-10 py-2 bg-gradient-to-r from-orange-500
-                             to-red-600 text-white font-bold text-lg rounded-full overflow-hidden
-                              shadow-2xl hover:shadow-orange-500/50 transition-all duration-300 
+                            <button className="group relative px-10 py-2 bg-gradient-to-r from-red-600
+                             to-red-700 text-white font-bold text-lg rounded-full overflow-hidden
+                              shadow-2xl hover:shadow-red-500/50 transition-all duration-300 
                               hover:scale-105 active:scale-95 cursor-pointer">
                                 <span className="relative z-10">Shop Now</span>
-                                <div className="absolute inset-0 bg-gradient-to-r from-red-600 
-                                to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                <div className="absolute inset-0 bg-gradient-to-r from-red-700 
+                                to-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                             </button>
                             <button className="group relative px-10 py-2 border-2 border-white/80 text-white font-bold text-lg rounded-full backdrop-blur-sm bg-white/10 hover:bg-white hover:text-gray-900 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-xl">
                                 Explore More
@@ -100,18 +100,18 @@ const Hero = () => {
             ))}
 
             <button
-    onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
-    className="hidden md:flex absolute top-1/2 left-4 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white text-2xl hover:bg-white/30 hover:scale-110 transition-all duration-300 z-50 border border-white/30 shadow-xl cursor-pointer items-center justify-center group"
->
-    <span className="group-hover:-translate-x-1 transition-transform duration-300">‹</span>
-</button>
+                onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
+                className="hidden md:flex absolute top-1/2 left-4 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white text-2xl hover:bg-white/30 hover:scale-110 transition-all duration-300 z-50 border border-white/30 shadow-xl cursor-pointer items-center justify-center group"
+            >
+                <span className="group-hover:-translate-x-1 transition-transform duration-300">‹</span>
+            </button>
 
-<button
-    onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
-    className="hidden md:flex absolute top-1/2 right-4 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white text-2xl hover:bg-white/30 hover:scale-110 transition-all duration-300 z-50 border border-white/30 shadow-xl cursor-pointer items-center justify-center group"
->
-    <span className="group-hover:translate-x-1 transition-transform duration-300">›</span>
-</button>
+            <button
+                onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
+                className="hidden md:flex absolute top-1/2 right-4 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white text-2xl hover:bg-white/30 hover:scale-110 transition-all duration-300 z-50 border border-white/30 shadow-xl cursor-pointer items-center justify-center group"
+            >
+                <span className="group-hover:translate-x-1 transition-transform duration-300">›</span>
+            </button>
 
 
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-50 bg-black/30 backdrop-blur-md px-6 py-3 rounded-full border border-white/20">
@@ -120,8 +120,8 @@ const Hero = () => {
                         key={index}
                         onClick={() => setCurrentSlide(index)}
                         className={`h-3 rounded-full transition-all duration-300 cursor-pointer ${index === currentSlide
-                                ? 'w-10 bg-gradient-to-r from-orange-400 to-red-500 shadow-lg shadow-orange-500/50'
-                                : 'w-3 bg-white/50 hover:bg-white/80'
+                            ? 'w-10 bg-gradient-to-r from-orange-400 to-red-500 shadow-lg shadow-orange-500/50'
+                            : 'w-3 bg-white/50 hover:bg-white/80'
                             }`}
                     />
                 ))}

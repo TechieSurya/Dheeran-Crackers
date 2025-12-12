@@ -16,7 +16,7 @@ const Navbar = () => {
 
   return (
     <header className=" w-full top-0 left-0 z-50 backdrop-blur-md bg-[#131231] border-b
-     border-orange-500/20">
+     border-orange-500/20 font-family">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-2">
         
         {/* LOGO */}
@@ -46,7 +46,7 @@ const Navbar = () => {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-white"
+          className="md:hidden text-white font-family"
           onClick={() => setOpen(!open)}
         >
           {open ? <X size={26} /> : <Menu size={26} />}
