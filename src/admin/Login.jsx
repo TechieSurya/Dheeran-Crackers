@@ -24,7 +24,7 @@ export default function Login() {
   };
 
   return (
-    <div className="h-screen w-full bg-gradient-to-br from-red-600
+    <div className="h-screen w-full bg-gradient-to-br from-red-600 font-family
      via-red-500 to-yellow-500   flex items-center justify-center p-4">
     
       

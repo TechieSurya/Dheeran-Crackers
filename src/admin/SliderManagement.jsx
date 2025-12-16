@@ -85,7 +85,7 @@ const SliderManagement = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-6 font-family">
 
       {/* Header */}
       <div className="flex justify-between items-center mb-6">

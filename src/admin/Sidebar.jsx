@@ -34,7 +34,7 @@ export default function Sidebar() {
   const location = useLocation();
 
   return (
-    <aside className="w-64 bg-gray-500 text-white">
+    <aside className="w-64 bg-gray-500 text-white font-family">
       <div className="text-center py-5 font-bold text-xl border-b border-gray-700">
         🎆 Crackers Admin
       </div>

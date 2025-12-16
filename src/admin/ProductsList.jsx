@@ -17,7 +17,7 @@ const ProductsList = () => {
     }
 
     return (
-        <div className="p-8 bg-white min-h-screen">
+        <div className="p-8 bg-white min-h-screen font-family">
             <h1 className="text-3xl font-bold mb-6">
                 Product Catalog ({products.length} Items)
             </h1>

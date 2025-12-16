@@ -6,6 +6,8 @@ import "swiper/css/pagination";
 
 import { useCart } from "../../context/CartContext";
 
+import { useNavigate } from "react-router-dom";
+
 import image1 from "../../assets/box.jfif";
 import image2 from "../../assets/Img4.jpg";
 import image3 from "../../assets/sky.jpg";
@@ -78,8 +80,17 @@ const products = [
 
 export default function BestSellers() {
   const swiperRef = useRef(null);
+  const { cart, addToCart } = useCart();
+  const isInCart = (id) => cart.some((item) => item.id === id);
 
-  const { addToCart } = useCart();
+const navigate = useNavigate();
+
+  const goToProducts = () => {
+    navigate("/products");
+    window.scrollTo(0, 0); // 🔥 instant top (no visible scroll)
+  };
+
+  
 
   return (
     <section
@@ -179,20 +190,27 @@ export default function BestSellers() {
                   </div>
 
                  {/* Add to Cart Button */}
-                 <button
-                    onClick={() =>
-                      addToCart({ 
-                        id: product.id, 
-                        name: product.name, 
-                        price: product.price, 
-                        image: product.image // பொருளின் படத்தை இங்கே சேர்க்கிறோம்
-                      })
-                    }
-                    className="mt-3 w-full rounded-xl bg-gradient-to-r from-red-600 
-                    to-red-700 text-white py-2"
-                  >
-                    Add to Cart
-                  </button>
+                <button
+  disabled={isInCart(product.id)}
+  onClick={() =>
+    addToCart({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      qty: 1,
+    })
+  }
+  className={`mt-3 w-full rounded-xl py-2 font-semibold transition-all
+    ${
+      isInCart(product.id)
+        ? "bg-green-500 text-white cursor-not-allowed"
+        : "bg-gradient-to-r from-red-600 to-red-700 text-white hover:from-red-700 hover:to-red-800"
+    }`}
+>
+  {isInCart(product.id) ? "Added to Cart ✓" : "Add to Cart"}
+</button>
+
                 </div>
               </div>
             </SwiperSlide>
@@ -206,6 +224,7 @@ export default function BestSellers() {
               text-xs sm:text-sm font-semibold py-2 
               hover:bg-blue-900 transition-colors shadow-md cursor-pointer
               active:bg-red-600"
+              onClick={goToProducts}
           >
             View All Products →
           </button>

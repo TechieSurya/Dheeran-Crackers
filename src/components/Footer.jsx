@@ -3,7 +3,7 @@ import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, MessageCircle } from
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0B1C2C] text-gray-300">
+    <footer className="bg-[#0B1C2C] text-gray-300 font-family">
       <div className="max-w-7xl mx-auto px-6 py-12 grid gap-10 md:grid-cols-4">
         
         {/* Brand */}

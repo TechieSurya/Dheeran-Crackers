@@ -1,6 +1,8 @@
 import React from "react";
 import banner from "../../assets/banner.jpg";
 
+import { Link } from "react-router-dom";
+
 export default function OfferBanner() {
   return (
     <section className="w-full px-10 py-5 font-family">
@@ -38,12 +40,20 @@ export default function OfferBanner() {
           </p>
 
           {/* BUTTON */}
-          <button
-            className="mt-6 bg-amber-400 hover:bg-amber-300 text-amber-900 font-semibold
-            px-6 py-2 rounded-full shadow-lg transition-all duration-200"
-          >
-            Shop the Offer →
-          </button>
+         <Link to="/products">
+  <button
+    className="mt-6 bg-amber-400 hover:bg-amber-300 text-amber-900 font-semibold
+    px-6 py-2 rounded-full shadow-lg transition-all duration-200"
+    onClick={() =>
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    })
+  }
+  >
+    Shop the Offer →
+  </button>
+</Link>
         </div>
       </div>
       <style jsx>{`

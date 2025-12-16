@@ -1,11 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { db } from "../../firebaseConfig";
 import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
+import { useNavigate } from "react-router-dom";
 
 const Hero = () => {
   const [slides, setSlides] = useState([]);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+
+  const navigate = useNavigate();
+
+  const goToProducts = () => {
+    navigate("/products");
+    window.scrollTo(0, 0); // 🔥 instant top (no visible scroll)
+  };
 
   // Fetch sliders from Firebase
   useEffect(() => {
@@ -36,7 +44,7 @@ const Hero = () => {
   return (
     <div
       className="relative w-full h-[95vh] overflow-hidden bg-gradient-to-br
-       from-slate-900 to-black"
+       from-slate-900 to-black font-family"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -89,15 +97,35 @@ const Hero = () => {
             </p>
 
             <div className="flex gap-5 justify-center flex-wrap animate-fade-in-delay">
-              <button className="group relative px-10 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white font-bold text-lg rounded-full overflow-hidden shadow-2xl hover:shadow-red-500/50 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
-                <span className="relative z-10">Shop Now</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-red-700 to-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </button>
+      
+      {/* SHOP NOW */}
+      <button
+        onClick={goToProducts}
+        className="group relative px-10 py-2 bg-gradient-to-r from-red-600 to-red-700
+        text-white font-bold text-lg rounded-full overflow-hidden shadow-2xl
+        hover:shadow-red-500/50 transition-all duration-300 hover:scale-105
+        active:scale-95 cursor-pointer"
+      >
+        <span className="relative z-10">Shop Now</span>
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-red-700
+          to-red-600 opacity-0 group-hover:opacity-100
+          transition-opacity duration-300"
+        />
+      </button>
 
-              <button className="group relative px-10 py-2 border-2 border-white/80 text-white font-bold text-lg rounded-full backdrop-blur-sm bg-white/10 hover:bg-white hover:text-gray-900 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-xl">
-                Explore More
-              </button>
-            </div>
+      {/* EXPLORE MORE */}
+      <button
+        onClick={goToProducts}
+        className="group relative px-10 py-2 border-2 border-white/80
+        text-white font-bold text-lg rounded-full backdrop-blur-sm bg-white/10
+        hover:bg-white hover:text-gray-900 transition-all duration-300
+        hover:scale-105 active:scale-95 cursor-pointer shadow-xl"
+      >
+        Explore More
+      </button>
+
+    </div>
           </div>
         </div>
       ))}
@@ -110,7 +138,7 @@ const Hero = () => {
             onClick={() => setCurrentSlide(index)}
             className={`h-3 rounded-full transition-all duration-300 cursor-pointer ${
               index === currentSlide
-                ? "w-10 bg-gradient-to-r from-orange-400 to-red-500 shadow-lg shadow-orange-500/50"
+                ? "w-10 bg-gradient-to-r from-orange-400 to-red-500 shadow-lg cursor-pointer shadow-orange-500/50"
                 : "w-3 bg-white/50 hover:bg-white/80"
             }`}
           />

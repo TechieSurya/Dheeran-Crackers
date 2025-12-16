@@ -1,8 +1,18 @@
 import React from "react";
 
+import { useNavigate } from "react-router-dom";
+
 import images from "../../assets/images2.jpg";
 
 const WhoWeAre = () => {
+
+  const navigate = useNavigate();
+
+  const goToProducts = () => {
+    navigate("/products");
+    window.scrollTo(0, 0); // 🔥 instant top (no visible scroll)
+  };
+
   return (
     <section
       className="relative py-10 px-6 w-full  font-family
@@ -155,6 +165,7 @@ const WhoWeAre = () => {
                 className="px-4 py-2 bg-gradient-to-r from-[#ff5100f1] cursor-pointer
               to-[#289bdd] text-white font-bold rounded-full hover:scale-105
                transition-transform duration-300 shadow-xl hover:shadow-2xl"
+               onClick={goToProducts}
               >
                 Explore Our Products →
               </button>

@@ -22,7 +22,7 @@ const Navbar = () => {
   return (
     <>
       <header className="w-full z-50 backdrop-blur-md bg-[#131231] 
-      border-b border-orange-500/20">
+      border-b border-orange-500/20 font-family">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-2">
           
           {/* LOGO */}

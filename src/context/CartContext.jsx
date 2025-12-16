@@ -1,51 +1,82 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { db } from "../firebaseConfig";
+import {
+  doc,
+  setDoc,
+  onSnapshot,
+  updateDoc
+} from "firebase/firestore";
 
 const CartContext = createContext();
+
+const CART_ID = "guest-cart"; // later → userId
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
   const [openCart, setOpenCart] = useState(false);
 
-  // ✅ ADD TO CART (NO AUTO OPEN)
-  const addToCart = (product) => {
-    setCart((prev) => {
-      const exists = prev.find((p) => p.id === product.id);
+  // 🔥 REALTIME CART LISTENER
+  useEffect(() => {
+    const cartRef = doc(db, "carts", CART_ID);
 
-      if (exists) {
-        return prev.map((p) =>
-          p.id === product.id
-            ? { ...p, qty: p.qty + (product.qty || 1) }
-            : p
-        );
+    const unsub = onSnapshot(cartRef, (snap) => {
+      if (snap.exists()) {
+        setCart(snap.data().items || []);
       }
-
-      return [
-        ...prev,
-        {
-          id: product.id,
-          name: product.name,
-          price: Number(product.price),
-          image: product.image,
-          qty: product.qty || 1,
-        },
-      ];
     });
-  };
 
-  // ✅ UPDATE QTY (MIN 1)
-  const updateItemQty = (id, qty) => {
-    if (qty < 1) return; // ❌ never go below 1
+    return () => unsub();
+  }, []);
 
-    setCart((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, qty } : item
-      )
+  // 🔥 SAVE CART TO FIREBASE
+  const saveCart = async (items) => {
+    const cartRef = doc(db, "carts", CART_ID);
+    await setDoc(
+      cartRef,
+      {
+        items,
+        updatedAt: new Date(),
+      },
+      { merge: true }
     );
   };
 
+  // ✅ ADD TO CART
+  const addToCart = async (product) => {
+    let updatedCart;
+
+    const exists = cart.find((p) => p.id === product.id);
+
+    if (exists) {
+      updatedCart = cart.map((p) =>
+        p.id === product.id
+          ? { ...p, qty: p.qty + product.qty }
+          : p
+      );
+    } else {
+      updatedCart = [...cart, product];
+    }
+
+    await saveCart(updatedCart);
+  };
+
+  // ✅ UPDATE QTY
+  const updateItemQty = async (id, qty) => {
+    const updatedCart = cart.map((item) =>
+      item.id === id ? { ...item, qty } : item
+    );
+    await saveCart(updatedCart);
+  };
+
   // ✅ REMOVE ITEM
-  const removeItem = (id) => {
-    setCart((prev) => prev.filter((item) => item.id !== id));
+  const removeItem = async (id) => {
+    const updatedCart = cart.filter((item) => item.id !== id);
+    await saveCart(updatedCart);
+  };
+
+  // ✅ CLEAR CART
+  const clearCart = async () => {
+    await saveCart([]);
   };
 
   return (
@@ -55,6 +86,7 @@ export const CartProvider = ({ children }) => {
         addToCart,
         updateItemQty,
         removeItem,
+        clearCart,
         openCart,
         setOpenCart,
       }}

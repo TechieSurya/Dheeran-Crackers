@@ -13,6 +13,9 @@ import image3 from "../../assets/img6.jfif";
 import image4 from "../../assets/img7.jfif";
 import image5 from "../../assets/img5.jfif";
 
+import { Link } from "react-router-dom";
+
+
 const collections = [
   {
     id: "diwali-family",
@@ -127,9 +130,15 @@ export default function CollectionsByOccasion() {
           {top.map((col) => {
             const Icon = col.icon;
             return (
-              <a
+              <Link
                 key={col.id}
-                href={col.href}
+                to="/products"
+                onClick={() =>
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    })
+  }
                 className="group relative overflow-hidden rounded-2xl border border-amber-100 shadow-sm hover:shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 h-44"
                 aria-label={`View ${col.title}`}
               >
@@ -165,7 +174,7 @@ export default function CollectionsByOccasion() {
                     </span>
                   </div>
                 </div>
-              </a>
+              </Link>
             );
           })}
         </div>
@@ -180,9 +189,15 @@ export default function CollectionsByOccasion() {
             {rest.map((col) => {
               const Icon = col.icon;
               return (
-                <a
+                <Link
                   key={col.id}
-                  href={col.href}
+                  to="/products"
+                  onClick={() =>
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    })
+  }
                   className="group relative overflow-hidden rounded-2xl border
             border-amber-100 shadow-sm hover:shadow-lg transition-all 
             duration-300 focus-visible:outline-none focus-visible:ring-2
@@ -240,7 +255,7 @@ export default function CollectionsByOccasion() {
                       </span>
                     </div>
                   </div>
-                </a>
+                </Link>
               );
             })}
           </div>
