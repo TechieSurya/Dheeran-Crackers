@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { EyeIcon, EyeSlashIcon, LockClosedIcon, UserIcon } from "@heroicons/react/24/solid";
+import { EyeIcon, EyeSlashIcon, LockClosedIcon, UserIcon } 
+from "@heroicons/react/24/solid";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
@@ -23,10 +24,13 @@ export default function Login() {
   };
 
   return (
-    <div className="h-screen w-full bg-gradient-to-br from-primary to-[#ffd000] flex items-center justify-center p-4">
+    <div className="h-screen w-full bg-gradient-to-br from-red-600
+     via-red-500 to-yellow-500   flex items-center justify-center p-4">
+    
       
       {/* Card */}
-      <div className="bg-white/20 backdrop-blur-lg border border-white/30 shadow-2xl rounded-2xl p-8 w-full max-w-md text-white">
+      <div className="bg-white/20 backdrop-blur-lg border border-white/30 
+      shadow-2xl rounded-2xl p-8 w-full max-w-md text-white">
         
         <h1 className="text-3xl font-bold text-center mb-2">🔥 Admin Login</h1>
         <p className="text-center text-white/80 mb-8">Access your dashboard</p>
@@ -37,14 +41,17 @@ export default function Login() {
         {/* Email field */}
         <div className="mb-5">
           <label className="block text-sm mb-1">Email</label>
-          <div className="flex items-center gap-2 bg-white/20 px-4 py-3 rounded-lg border border-white/30 focus-within:ring-2 focus-within:ring-yellow-300">
+          <div className="flex items-center gap-2 bg-white/20 px-4 py-3 
+          rounded-lg border border-white/30 focus-within:ring-2
+           focus-within:ring-yellow-300">
             <UserIcon className="w-5 opacity-60" />
             <input
               type="email"
               placeholder="new@crackers.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="bg-transparent outline-none flex-1 text-white placeholder-white/50"
+              className="bg-transparent outline-none flex-1
+               text-white placeholder-white/50"
             />
           </div>
         </div>
@@ -52,14 +59,16 @@ export default function Login() {
         {/* Password field */}
         <div className="mb-6">
           <label className="block text-sm mb-1">Password</label>
-          <div className="flex items-center gap-2 bg-white/20 px-4 py-3 rounded-lg border border-white/30 focus-within:ring-2 focus-within:ring-yellow-300">
+          <div className="flex items-center gap-2 bg-white/20 px-4 py-3 rounded-lg
+           border border-white/30 focus-within:ring-2 focus-within:ring-yellow-300">
             <LockClosedIcon className="w-5 opacity-60" />
             <input
               type={showPassword ? "text" : "password"}
               placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="bg-transparent outline-none flex-1 text-white placeholder-white/50"
+              className="bg-transparent outline-none flex-1 
+              text-white placeholder-white/50"
             />
             <button onClick={() => setShowPassword(!showPassword)}>
               {showPassword ? (
@@ -74,7 +83,9 @@ export default function Login() {
         {/* Login Button */}
         <button 
           onClick={handleLogin} 
-          className="w-full bg-gradient-to-r from-orange-500 to-yellow-400 py-3 rounded-lg text-black font-bold text-lg hover:brightness-110 transition cursor-pointer"
+          className="w-full bg-gradient-to-r from-orange-500 to-yellow-400 py-1 
+          rounded-lg text-black font-bold text-lg hover:brightness-110 transition
+           cursor-pointer"
         >
           Login
         </button>

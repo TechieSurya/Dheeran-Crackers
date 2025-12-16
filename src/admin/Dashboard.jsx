@@ -1,10 +1,35 @@
-import { UserGroupIcon, ShoppingBagIcon, CurrencyRupeeIcon, ExclamationTriangleIcon } from "@heroicons/react/24/solid";
+import {
+  UserGroupIcon,
+  ShoppingBagIcon,
+  CurrencyRupeeIcon,
+  ExclamationTriangleIcon,
+} from "@heroicons/react/24/solid";
 
 const stats = [
-  { label: "Today Orders", value: "120", icon: <ShoppingBagIcon className="w-8 h-8" />, color: "from-blue-500 to-cyan-500" },
-  { label: "Revenue", value: "₹85,200", icon: <CurrencyRupeeIcon className="w-8 h-8" />, color: "from-green-500 to-emerald-500" },
-  { label: "Customers", value: "10.2K", icon: <UserGroupIcon className="w-8 h-8" />, color: "from-purple-500 to-pink-500" },
-  { label: "Low Stock Items", value: "14", icon: <ExclamationTriangleIcon className="w-8 h-8" />, color: "from-red-500 to-orange-500" },
+  {
+    label: "Today Orders",
+    value: "120",
+    icon: <ShoppingBagIcon className="w-8 h-8" />,
+    color: "from-blue-500 to-cyan-500",
+  },
+  {
+    label: "Revenue",
+    value: "₹85,200",
+    icon: <CurrencyRupeeIcon className="w-8 h-8" />,
+    color: "from-green-500 to-emerald-500",
+  },
+  {
+    label: "Customers",
+    value: "10.2K",
+    icon: <UserGroupIcon className="w-8 h-8" />,
+    color: "from-purple-500 to-pink-500",
+  },
+  {
+    label: "Low Stock Items",
+    value: "14",
+    icon: <ExclamationTriangleIcon className="w-8 h-8" />,
+    color: "from-red-500 to-orange-500",
+  },
 ];
 
 export default function Dashboard() {
@@ -16,7 +41,8 @@ export default function Dashboard() {
         {stats.map((item, i) => (
           <div
             key={i}
-            className={`bg-gradient-to-r ${item.color} p-6 rounded-xl shadow text-white flex items-center gap-4`}
+            className={`bg-gradient-to-r ${item.color} p-6 rounded-xl shadow 
+            text-white flex items-center gap-4`}
           >
             {item.icon}
             <div>

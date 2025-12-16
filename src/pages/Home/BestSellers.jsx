@@ -4,6 +4,8 @@ import { Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 
+import { useCart } from "../../context/CartContext";
+
 import image1 from "../../assets/box.jfif";
 import image2 from "../../assets/Img4.jpg";
 import image3 from "../../assets/sky.jpg";
@@ -76,6 +78,8 @@ const products = [
 
 export default function BestSellers() {
   const swiperRef = useRef(null);
+
+  const { addToCart } = useCart();
 
   return (
     <section
@@ -174,15 +178,21 @@ export default function BestSellers() {
                     </p>
                   </div>
 
-                  <button
-                    className="mt-3 w-full rounded-xl bg-gradient-to-r 
-                    from-red-600 to-red-700 text-white 
-                    text-xs sm:text-sm font-semibold py-2 
-                    hover:from-red-700 hover:to-red-800 
-                    transition-colors shadow-md cursor-pointer"
-                  >
-                    Add to Cart
-                  </button>
+                 {/* Add to Cart Button */}
+                 <button
+                    onClick={() =>
+                      addToCart({ 
+                        id: product.id, 
+                        name: product.name, 
+                        price: product.price, 
+                        image: product.image // பொருளின் படத்தை இங்கே சேர்க்கிறோம்
+                      })
+                    }
+                    className="mt-3 w-full rounded-xl bg-gradient-to-r from-red-600 
+                    to-red-700 text-white py-2"
+                  >
+                    Add to Cart
+                  </button>
                 </div>
               </div>
             </SwiperSlide>
