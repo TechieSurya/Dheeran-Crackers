@@ -1,6 +1,7 @@
 // src/components/AboutTestimonial.jsx
 import React, { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import avatar from "../../assets/user.png";
 
 const testimonials = [
   {
@@ -50,15 +51,15 @@ const AboutTestimonial = () => {
   const active = testimonials[currentIndex];
 
   return (
-    <section className="py-5 px-4 font-family">
+    <section className="py-5 px-4 font-family bg-white">
       <div className="max-w-5xl mx-auto relative">
         {/* Slider Arrows */}
         <button
           onClick={handlePrev}
           className="hidden md:flex absolute -left-4 md:-left-10 top-1/2 
-          -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-white/20
-           bg-black/40 backdrop-blur flex items-center justify-center
-            hover:bg-red-800 transition"
+          -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-blue-900
+           bg-blue-900 flex items-center justify-center
+            hover:bg-red-600 transition"
         >
           <ChevronLeft className="w-5 h-5 text-white" />
         </button>
@@ -66,9 +67,9 @@ const AboutTestimonial = () => {
         <button
           onClick={handleNext}
           className="hidden md:flex absolute -right-4 md:-right-10 top-1/2 
-          -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-white/20
-           bg-black/40 backdrop-blur flex items-center justify-center
-            hover:bg-red-800  transition"
+          -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-blue-900
+           bg-blue-900 flex items-center justify-center
+            hover:bg-red-600  transition"
         >
           <ChevronRight className="w-5 h-5 text-white" />
         </button>
@@ -77,54 +78,43 @@ const AboutTestimonial = () => {
         <div
           className="relative 
            p-10 md:p-10 text-white
-           overflow-hidden h-130"
+           overflow-hidden h-130 bg-blue-950 rounded-2xl"
         >
-          {/* Decorative Elements
-          <div
-            className="absolute top-0 left-0 w-40 h-40 bg-[#D4AF37]/10 
-          rounded-full blur-3xl"
-          ></div>
-          <div
-            className="absolute bottom-0 right-0 w-60 h-60 bg-[#FF6B35]/10 
-          rounded-full blur-3xl"
-          ></div> */}
-
           <div className="relative z-10 text-center">
-            <div className="text-6xl mb-6 text-[#D4AF37]">💬</div>
+            <div className="text-6xl mb-6 text-red-600">💬</div>
 
-            <h3 className="text-2xl md:text-4xl font-bold mb-2
-            bg-gradient-to-r from-red-600 via-red-500 to-yellow-500 
-          bg-clip-text text-transparent drop-shadow-xs">
+            <h3 className="text-2xl md:text-4xl font-bold mb-2 text-white">
               What Our Customers Say
             </h3>
 
             <div className="max-w-3xl mx-auto">
               <blockquote
-                className="text-md md:text-lg italic text-gray-700 
+                className="text-md md:text-lg italic text-gray-200 
               leading-relaxed mb-6"
               >
                 “{active.message}”
               </blockquote>
 
               <div className="flex items-center justify-center gap-4">
-                <div
-                  className="w-12 h-12 bg-gradient-to-br from-[#D4AF37] 
-                to-[#FFD700] rounded-full flex items-center justify-center text-2xl"
-                >
-                  👤
-                </div>
+               <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-red-600">
+  <img
+    src={avatar}
+    alt="User Avatar"
+    className="w-full h-full object-cover"
+  />
+</div>
                 <div className="text-left">
-                  <div className="font-bold text-lg text-black">
+                  <div className="font-bold text-lg text-white">
                     {active.name}
                   </div>
-                  <div className="text-gray-500 text-sm">{active.role}</div>
+                  <div className="text-gray-300 text-sm">{active.role}</div>
                 </div>
               </div>
 
               {/* Star Rating */}
               <div className="flex justify-center gap-1 mt-6 text-2xl">
                 {Array.from({ length: active.rating }).map((_, i) => (
-                  <span key={i} className="text-[#FFD700]">
+                  <span key={i} className="text-yellow-400">
                     ⭐
                   </span>
                 ))}
@@ -136,11 +126,10 @@ const AboutTestimonial = () => {
                   <button
                     key={index}
                     onClick={() => setCurrentIndex(index)}
-                    className={`h-2 w-2 rounded-full transition-all ${
-                      index === currentIndex
-                        ? "w-6 bg-[#D4AF37]"
-                        : "bg-gray-300"
-                    }`}
+                    className={`h-2 w-2 rounded-full transition-all ${index === currentIndex
+                        ? "w-6 bg-red-600"
+                        : "bg-gray-400"
+                      }`}
                   />
                 ))}
               </div>
@@ -152,13 +141,13 @@ const AboutTestimonial = () => {
         <div className="flex md:hidden justify-center gap-4 mt-6">
           <button
             onClick={handlePrev}
-            className="w-10 h-10 rounded-full border border-white/20 bg-white/10 backdrop-blur flex items-center justify-center"
+            className="w-10 h-10 rounded-full border border-blue-900 bg-blue-900 flex items-center justify-center"
           >
             <ChevronLeft className="w-5 h-5 text-white" />
           </button>
           <button
             onClick={handleNext}
-            className="w-10 h-10 rounded-full border border-white/20 bg-white/10 backdrop-blur flex items-center justify-center"
+            className="w-10 h-10 rounded-full border border-blue-900 bg-blue-900 flex items-center justify-center"
           >
             <ChevronRight className="w-5 h-5 text-white" />
           </button>

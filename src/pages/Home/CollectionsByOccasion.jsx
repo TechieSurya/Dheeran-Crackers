@@ -5,16 +5,15 @@ import {
   HeartHandshake,
   PartyPopper,
   Star,
+  ArrowRight,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import image1 from "../../assets/img1.jfif";
 import image2 from "../../assets/img2.jfif";
 import image3 from "../../assets/img6.jfif";
 import image4 from "../../assets/img7.jfif";
 import image5 from "../../assets/img5.jfif";
-
-import { Link } from "react-router-dom";
-
 
 const collections = [
   {
@@ -23,8 +22,9 @@ const collections = [
     subtitle: "Big value combos for the whole family",
     label: "Festival Special",
     icon: Sparkles,
-    href: "/collections/diwali-family-packs",
+    href: "/products",
     img: image1,
+    color: "from-amber-500 to-orange-600",
   },
   {
     id: "kids-sparklers",
@@ -32,8 +32,9 @@ const collections = [
     subtitle: "Kids-safe, low-noise fun",
     label: "Kids-safe",
     icon: Baby,
-    href: "/collections/children-sparklers",
+    href: "/products",
     img: image2,
+    color: "from-blue-400 to-cyan-500",
   },
   {
     id: "wedding-range",
@@ -41,8 +42,9 @@ const collections = [
     subtitle: "Sangeet, reception & baraat ready",
     label: "Wedding Collection",
     icon: HeartHandshake,
-    href: "/collections/wedding-range",
+    href: "/products",
     img: image3,
+    color: "from-pink-500 to-rose-600",
   },
   {
     id: "party-night",
@@ -50,8 +52,9 @@ const collections = [
     subtitle: "Birthdays, anniversaries & more",
     label: "Event Ready",
     icon: PartyPopper,
-    href: "/collections/party-events",
+    href: "/products",
     img: image4,
+    color: "from-purple-500 to-violet-600",
   },
   {
     id: "premium-show",
@@ -59,207 +62,114 @@ const collections = [
     subtitle: "Curated for grand celebrations",
     label: "Premium",
     icon: Star,
-    href: "/collections/premium-show-packs",
+    href: "/products",
     img: image5,
+    color: "from-yellow-500 to-amber-500",
   },
 ];
 
 export default function CollectionsByOccasion() {
-  // split into top 3 and remainder
-  const top = collections.slice(0, 3);
-  const rest = collections.slice(3);
+  const navigate = useNavigate();
 
   return (
-    <section
-      className="w-full px-4 sm:px-6 lg:px-8 py-10 bg-gradient-to-b 
-    from-[#FFE8E8] via-orange-50/40 to-white font-family"
-    >
-      <div className="max-w-6xl mx-auto">
-        {/* Heading (centered) + right-side pill */}
-        <div className="relative mb-6">
-          {/* Centered title block */}
-          <div className="text-center">
-            <p
-              className="inline-block px-6 py-2 rounded-full text-sm font-bold mb-4 
-              shadow-sm border border-red-300 bg-red-100 uppercase tracking-[0.25em]
-              text-blue-800"
-            >
-              Collections by Occasion
-            </p>
+    <section className="py-24 bg-slate-50 font-body relative overflow-hidden">
+      {/* Background Decor */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red-100/40 rounded-full blur-[120px] pointer-events-none" />
 
-            <h2
-              className="text-2xl md:text-4xl py-2 font-extrabold tracking-tight
-              bg-gradient-to-r from-red-600 via-red-500 to-yellow-500
-              bg-clip-text text-transparent drop-shadow-md"
-            >
-              Shop by Celebration Type
-            </h2>
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <span className="text-orange-600 font-bold tracking-widest uppercase text-sm mb-3 block">
+            Curated Collections
+          </span>
 
-            <p className="text-gray-700 mt-3 text-md font-medium mx-auto max-w-2xl">
-              Discover handpicked cracker sets designed for birthdays, weddings,
-              festivals, and more. Your ideal celebration-ready collection is
-              just a click away.
-            </p>
-          </div>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900">
+            Shop by{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">
+              Occasion
+            </span>
+          </h2>
 
-          {/* Right-side pill — visible on sm+ screens, falls under heading on xs */}
-          <div
-            className="absolute right-0 top-4 hidden sm:flex items-center 
-            gap-2 rounded-full border border-amber-200 bg-white/80 px-3 py-1 
-            text-[11px] sm:text-xs text-slate-700 shadow-sm mt-14 "
-          >
-            <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-            <span>Tap a card to view filtered products</span>
-          </div>
-
-          {/* For very small screens show the pill centered below the heading */}
-          <div className="mt-4 flex sm:hidden justify-center">
-            <div
-              className="inline-flex items-center gap-2 rounded-full
-             border border-amber-200 bg-white/80 px-3 py-1 text-[11px]
-              text-slate-700 shadow-sm"
-            >
-              <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-              <span>Tap a card to view filtered products</span>
-            </div>
-          </div>
+          <p className="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed">
+            Discover handpicked cracker sets designed for birthdays, weddings,
+            festivals, and more.
+          </p>
         </div>
 
-        {/* TOP ROW: first 3 cards in a 3-column grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {top.map((col) => {
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+          {collections.map((col, index) => {
             const Icon = col.icon;
+
+            // Layout logic
+            const colSpan =
+              index < 3 ? "lg:col-span-2" : "lg:col-span-3";
+
             return (
-              <Link
+              <div
                 key={col.id}
-                to="/products"
-                onClick={() =>
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    })
-  }
-                className="group relative overflow-hidden rounded-2xl border border-amber-100 shadow-sm hover:shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 h-44"
-                aria-label={`View ${col.title}`}
+                onClick={() => {
+                  navigate(col.href);
+                  window.scrollTo(0, 0);
+                }}
+                className={`group relative h-80 rounded-3xl overflow-hidden
+                cursor-pointer shadow-lg hover:shadow-2xl
+                transition-all duration-500 ${colSpan}`}
               >
+                {/* Image */}
                 <img
                   src={col.img}
                   alt={col.title}
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="absolute inset-0 w-full h-full object-cover
+                  transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/45 transition-opacity" />
-                <div className="relative p-4 sm:p-5 flex flex-col gap-2 h-full text-white">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="inline-flex items-center justify-center rounded-2xl bg-white/20 p-2">
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                      </div>
-                      <div>
-                        <p className="inline-flex items-center text-[11px] font-medium text-white/90 bg-white/10 rounded-full px-2 py-0.5 mb-1">
-                          {col.label}
-                        </p>
-                        <h3 className="text-sm sm:text-base font-semibold leading-snug drop-shadow">
-                          {col.title}
-                        </h3>
-                      </div>
+
+                {/* Dark Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                {/* Color Hover Overlay */}
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${col.color}
+                  opacity-0 group-hover:opacity-40 transition-opacity
+                  duration-500 mix-blend-overlay`}
+                />
+
+                {/* Content */}
+                <div className="absolute inset-0 p-8 flex flex-col justify-end text-white z-10">
+                  {/* Top Icon */}
+                  <div className="absolute top-6 left-6 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md
+                    flex items-center justify-center border border-white/10">
+                      <Icon size={20} />
                     </div>
-                  </div>
-                  <p className="text-xs sm:text-sm text-white/90 max-w-xs line-clamp-3">
-                    {col.subtitle}
-                  </p>
-                  <div className="mt-auto flex items-center justify-between text-[12px] sm:text-sm text-white/90">
-                    <span className="font-medium">View {col.title}</span>
-                    <span className="translate-x-0 group-hover:translate-x-1 transition-transform">
-                      ➜
+
+                    <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md
+                    text-xs font-bold border border-white/10 uppercase tracking-widest">
+                      {col.label}
                     </span>
                   </div>
+
+                  <h3 className="text-2xl font-bold mb-2 transform translate-y-2
+                  group-hover:translate-y-0 transition-transform duration-500">
+                    {col.title}
+                  </h3>
+
+                  <p className="text-white/80 mb-6 opacity-0
+                  group-hover:opacity-100 transform translate-y-4
+                  group-hover:translate-y-0 transition-all duration-500 delay-100">
+                    {col.subtitle}
+                  </p>
+
+                  <div className="flex items-center gap-2 text-sm font-bold opacity-0
+                  group-hover:opacity-100 transform translate-y-4
+                  group-hover:translate-y-0 transition-all duration-500 delay-200">
+                    Explore Collection <ArrowRight size={16} />
+                  </div>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>
-
-        {/* BOTTOM ROW: remaining cards centered (flex) */}
-        {/* BOTTOM ROW: remaining cards responsive like top row */}
-        {rest.length > 0 && (
-          <div
-            className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4
-   sm:gap-5 place-items-center"
-          >
-            {rest.map((col) => {
-              const Icon = col.icon;
-              return (
-                <Link
-                  key={col.id}
-                  to="/products"
-                  onClick={() =>
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    })
-  }
-                  className="group relative overflow-hidden rounded-2xl border
-            border-amber-100 shadow-sm hover:shadow-lg transition-all 
-            duration-300 focus-visible:outline-none focus-visible:ring-2
-            focus-visible:ring-amber-400 h-44 w-full max-w-[420px]"
-                >
-                  <img
-                    src={col.img}
-                    alt={col.title}
-                    className="absolute inset-0 w-full h-full object-cover 
-              group-hover:scale-105 transition-transform duration-700"
-                  />
-
-                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/45 transition-opacity" />
-
-                  <div className="relative p-4 sm:p-5 flex flex-col gap-2 h-full text-white">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="inline-flex items-center justify-center rounded-2xl 
-                bg-white/20 p-2"
-                      >
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                      </div>
-
-                      <div>
-                        <p
-                          className="inline-flex items-center text-[11px] font-medium 
-                  text-white/90 bg-white/10 rounded-full px-2 py-0.5 mb-1"
-                        >
-                          {col.label}
-                        </p>
-
-                        <h3
-                          className="text-sm sm:text-base font-semibold 
-                  leading-snug drop-shadow"
-                        >
-                          {col.title}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-white/90 max-w-xs line-clamp-3">
-                      {col.subtitle}
-                    </p>
-
-                    <div
-                      className="mt-auto flex items-center justify-between 
-              text-[12px] sm:text-sm text-white/90"
-                    >
-                      <span className="font-medium">View {col.title}</span>
-                      <span
-                        className="translate-x-0 group-hover:translate-x-1 
-                transition-transform"
-                      >
-                        ➜
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        )}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { EyeIcon, EyeSlashIcon, LockClosedIcon, UserIcon } 
-from "@heroicons/react/24/solid";
+import { EyeIcon, EyeSlashIcon, LockClosedIcon, UserIcon }
+  from "@heroicons/react/24/solid";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
@@ -24,74 +24,73 @@ export default function Login() {
   };
 
   return (
-    <div className="h-screen w-full bg-gradient-to-br from-red-600 font-family
-     via-red-500 to-yellow-500   flex items-center justify-center p-4">
-    
-      
+    <div className="h-screen w-full bg-slate-50 flex items-center justify-center p-4 font-body">
+
       {/* Card */}
-      <div className="bg-white/20 backdrop-blur-lg border border-white/30 
-      shadow-2xl rounded-2xl p-8 w-full max-w-md text-white">
-        
-        <h1 className="text-3xl font-bold text-center mb-2">🔥 Admin Login</h1>
-        <p className="text-center text-white/80 mb-8">Access your dashboard</p>
+      <div className="bg-white border border-slate-100 shadow-2xl rounded-2xl p-8 w-full max-w-md">
+
+        <h1 className="text-3xl font-bold text-center mb-2 text-blue-950">
+          🔥 Admin <span className="text-red-600">Login</span>
+        </h1>
+        <p className="text-center text-slate-500 mb-8">Access your dashboard</p>
 
         {/* ERROR MESSAGE */}
-        {error && <p className="text-red-300 text-sm font-semibold mb-4">{error}</p>}
+        {error && <p className="text-red-600 text-sm font-semibold mb-4 bg-red-50 p-3 rounded-lg border border-red-100">{error}</p>}
 
         {/* Email field */}
         <div className="mb-5">
-          <label className="block text-sm mb-1">Email</label>
-          <div className="flex items-center gap-2 bg-white/20 px-4 py-3 
-          rounded-lg border border-white/30 focus-within:ring-2
-           focus-within:ring-yellow-300">
-            <UserIcon className="w-5 opacity-60" />
+          <label className="block text-sm mb-1 text-blue-900 font-medium">Email</label>
+          <div className="flex items-center gap-2 bg-slate-50 px-4 py-3 
+          rounded-lg border border-slate-200 focus-within:ring-2
+           focus-within:ring-blue-100 focus-within:border-blue-400 transition-all">
+            <UserIcon className="w-5 text-slate-400" />
             <input
               type="email"
               placeholder="new@crackers.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="bg-transparent outline-none flex-1
-               text-white placeholder-white/50"
+               text-slate-800 placeholder-slate-400"
             />
           </div>
         </div>
 
         {/* Password field */}
         <div className="mb-6">
-          <label className="block text-sm mb-1">Password</label>
-          <div className="flex items-center gap-2 bg-white/20 px-4 py-3 rounded-lg
-           border border-white/30 focus-within:ring-2 focus-within:ring-yellow-300">
-            <LockClosedIcon className="w-5 opacity-60" />
+          <label className="block text-sm mb-1 text-blue-900 font-medium">Password</label>
+          <div className="flex items-center gap-2 bg-slate-50 px-4 py-3 rounded-lg
+           border border-slate-200 focus-within:ring-2 focus-within:ring-blue-100 focus-within:border-blue-400 transition-all">
+            <LockClosedIcon className="w-5 text-slate-400" />
             <input
               type={showPassword ? "text" : "password"}
               placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="bg-transparent outline-none flex-1 
-              text-white placeholder-white/50"
+              text-slate-800 placeholder-slate-400"
             />
-            <button onClick={() => setShowPassword(!showPassword)}>
+            <button onClick={() => setShowPassword(!showPassword)} type="button">
               {showPassword ? (
-                <EyeSlashIcon className="w-5 opacity-60" />
+                <EyeSlashIcon className="w-5 text-slate-400 hover:text-blue-600" />
               ) : (
-                <EyeIcon className="w-5 opacity-60" />
+                <EyeIcon className="w-5 text-slate-400 hover:text-blue-600" />
               )}
             </button>
           </div>
         </div>
 
         {/* Login Button */}
-        <button 
-          onClick={handleLogin} 
-          className="w-full bg-gradient-to-r from-orange-500 to-yellow-400 py-1 
-          rounded-lg text-black font-bold text-lg hover:brightness-110 transition
-           cursor-pointer"
+        <button
+          onClick={handleLogin}
+          className="w-full bg-red-600 hover:bg-red-700 py-3 
+          rounded-lg text-white font-bold text-lg transition-all shadow-md
+           hover:shadow-lg cursor-pointer transform hover:-translate-y-0.5"
         >
           Login
         </button>
 
         {/* Footer */}
-        <p className="text-center text-sm mt-6 opacity-80">
+        <p className="text-center text-sm mt-6 text-slate-400">
           © {new Date().getFullYear()} Crackers Admin — Secure Login
         </p>
       </div>

@@ -1,250 +1,187 @@
-import React, { useRef } from "react";
+import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay } from "swiper/modules";
+import { Pagination, Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+import "swiper/css/navigation";
 
 import { useCart } from "../../context/CartContext";
-
+import { useWishlist } from "../../context/WishlistContext";
 import { useNavigate } from "react-router-dom";
+import { Heart, Eye, ShoppingCart, Star } from "lucide-react";
 
-import image1 from "../../assets/box.jfif";
-import image2 from "../../assets/Img4.jpg";
-import image3 from "../../assets/sky.jpg";
-import image4 from "../../assets/Img2.jpg";
-import image5 from "../../assets/familypack.jfif";
-import image6 from "../../assets/Img2.jpg";
-
-const products = [
-  {
-    id: 1,
-    name: "Premium Crackers Combo",
-    price: 2499,
-    originalPrice: 3499,
-    image: image1,
-    rating: 4.8,
-    reviews: 245,
-    discount: 29,
-  },
-  {
-    id: 2,
-    name: "Electric Sparklers Pack",
-    price: 299,
-    originalPrice: 499,
-    image: image2,
-    rating: 4.9,
-    reviews: 189,
-    discount: 40,
-  },
-  {
-    id: 3,
-    name: "Sky Shot Rockets - 10 Pcs",
-    price: 899,
-    originalPrice: 1299,
-    image: image3,
-    rating: 4.7,
-    reviews: 156,
-    discount: 31,
-  },
-  {
-    id: 4,
-    name: "Flower Pot Deluxe",
-    price: 599,
-    originalPrice: 799,
-    image: image4,
-    rating: 4.6,
-    reviews: 203,
-    discount: 25,
-  },
-  {
-    id: 5,
-    name: "Diwali Family Gift Box",
-    price: 1999,
-    originalPrice: 2999,
-    image: image5,
-    rating: 4.9,
-    reviews: 312,
-    discount: 33,
-  },
-  {
-    id: 6,
-    name: "Chakkar Special - 6 Pcs",
-    price: 449,
-    originalPrice: 649,
-    image: image6,
-    rating: 4.5,
-    reviews: 178,
-    discount: 31,
-  },
-];
+import { useProducts } from "../../admin/ProductContext";
 
 export default function BestSellers() {
-  const swiperRef = useRef(null);
+  const { products, loading } = useProducts();
   const { cart, addToCart } = useCart();
+  const { isInWishlist, toggleWishlist } = useWishlist();
+  const navigate = useNavigate();
+
   const isInCart = (id) => cart.some((item) => item.id === id);
 
-const navigate = useNavigate();
+  if (loading) {
+    return (
+      <div className="py-24 text-center font-bold text-xl text-blue-900">
+        Loading Best Sellers...
+      </div>
+    );
+  }
+
+  // ⭐ Pick latest 6 products as Best Sellers
+  const bestSellers = [...products].reverse().slice(0, 6);
 
   const goToProducts = () => {
     navigate("/products");
-    window.scrollTo(0, 0); // 🔥 instant top (no visible scroll)
+    window.scrollTo(0, 0);
   };
 
-  
-
   return (
-    <section
-      className="py-20 bg-gradient-to-b from-white via-gray-50 
-    to-white relative overflow-hidden font-family"
-    >
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Heading */}
-        <div className="text-center mb-10">
-          <span
-            className="inline-block px-6 py-2 rounded-full text-sm font-bold mb-4 
-            shadow-sm border border-red-300 bg-red-100 uppercase tracking-[0.25em]
-            text-blue-800 "
-          >
+    <section className="py-24 bg-white relative overflow-hidden font-body">
+      <div className="container-custom mx-auto px-6 relative z-10">
+
+        {/* Header */}
+        <div className="text-center mb-16" data-aos="fade-up">
+          <span className="text-red-600 font-bold tracking-widest uppercase text-sm mb-3 block">
             Customer Favorites
           </span>
-
-          <h2
-            className="text-2xl md:text-4xl py-2 font-extrabold tracking-tight
-              bg-gradient-to-r from-red-600 via-red-500 to-yellow-500
-              bg-clip-text text-transparent drop-shadow-md"
-          >
-            Best Selling Products
+          <h2 className="text-4xl md:text-5xl font-bold font-heading mb-6 text-blue-950">
+            Best Selling <span className="text-red-600">Products</span>
           </h2>
-
-          <p className="text-gray-700 mt-3 text-md font-medium max-w-3xl mx-auto">
-            Experience our highest-demand crackers, known for their premium
-            quality and extraordinary effects. These best-sellers combine
-            safety, brightness, and unbeatable performance to elevate your
-            events. Perfect for Diwali, weddings, parties, and all festive
-            celebrations.
+          <p className="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed">
+            Discover our most loved crackers that bring joy to thousands of
+            families. Premium quality, spectacular effects, and unbeatable prices.
           </p>
         </div>
 
         {/* Slider */}
         <Swiper
-          modules={[Pagination, Autoplay]}
-          onSwiper={(s) => (swiperRef.current = s)}
-          autoplay={{ delay: 1800, disableOnInteraction: false }}
+          modules={[Pagination, Autoplay, Navigation]}
+          autoplay={{ delay: 3000, disableOnInteraction: false }}
           loop={true}
-          spaceBetween={24}
-          slidesPerView={2}
+          spaceBetween={30}
+          slidesPerView={1}
           breakpoints={{
-            0: { slidesPerView: 1 },
-            640: { slidesPerView: 3 },
-            1024: { slidesPerView: 4 }, // desktop: 4 cards
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 4 },
           }}
-          pagination={{ clickable: true }} // <-- default Swiper pagination (no custom styles)
-          className="pb-10"
+          pagination={{ clickable: true, dynamicBullets: true }}
+          className="pb-16 !px-4"
         >
-          {products.map((product) => (
-            <SwiperSlide key={product.id} className="!h-auto">
-              {/* Card */}
-              <div
-                className="bg-white rounded-2xl border border-gray-200 shadow-sm
-                hover:shadow-lg transition-all duration-300 overflow-hidden relative mx-2
-                hover:-translate-y-2 mt-10 mb-10"
-              >
-                {/* Image */}
-                <div className="w-full h-52 bg-gray-100 overflow-hidden relative">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-cover"
-                  />
-                  <span
-                    className="absolute top-4 right-4 bg-gradient-to-r from-red-600
-                   to-blue-600 text-white px-3 py-1 rounded-full text-xs 
-                   font-extrabold shadow-lg animate-shimmer"
-                  >
-                    {product.discount}% OFF
+          {bestSellers.map((product) => (
+            <SwiperSlide key={product.id} className="h-auto mb-10">
+              <div className="bg-white rounded-2xl overflow-hidden group hover:shadow-2xl
+               transition-all duration-300 border border-slate-100 h-full flex 
+               flex-col relative">
+
+                {/* Discount */}
+                <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
+                  <span className="bg-white/90 backdrop-blur-sm text-blue-900 text-xs 
+                    font-bold px-2 py-1 rounded-md shadow-sm border border-blue-100">
+                    -{product.discount || 30}%
                   </span>
                 </div>
 
+                {/* Wishlist */}
+                <button
+                  onClick={() => toggleWishlist(product)}
+                  className={`absolute top-4 right-4 z-10 w-9 h-9 rounded-full flex
+                     items-center justify-center shadow-md transition-all duration-300 ${
+                    isInWishlist(product.id)
+                      ? "bg-red-50 text-red-600"
+                      : "bg-white text-slate-400 hover:text-red-600 hover:bg-red-50"
+                  }`}
+                >
+                  <Heart
+                    size={18}
+                    className={isInWishlist(product.id) ? "fill-current" : ""}
+                  />
+                </button>
+
+                {/* Image */}
+                <div className="relative h-64 overflow-hidden bg-slate-100 group">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover transition-transform 
+                    duration-700 group-hover:scale-110"
+                  />
+
+                  {/* Icons */}
+                  <div className="absolute inset-0 bg-blue-900/20 opacity-0 
+                  group-hover:opacity-100 transition-opacity duration-300 flex 
+                  items-center justify-center gap-3">
+                    <button
+                      className="bg-white text-blue-900 w-10 h-10 rounded-full 
+                      flex items-center justify-center hover:bg-blue-900 hover:text-white transition-all shadow-lg transform translate-y-4 group-hover:translate-y-0 duration-300 delay-75"
+                      title="Quick View"
+                    >
+                      <Eye size={20} />
+                    </button>
+                    <button
+                      onClick={() => addToCart({ ...product, qty: 1 })}
+                      disabled={isInCart(product.id)}
+                      className={`w-10 h-10 rounded-full flex items-center 
+                        justify-center transition-all shadow-lg transform translate-y-4
+                         group-hover:translate-y-0 duration-300 delay-100 ${
+                        isInCart(product.id)
+                          ? "bg-green-600 text-white"
+                          : "bg-white text-blue-900 hover:bg-red-600 hover:text-white"
+                      }`}
+                      title="Add to Cart"
+                    >
+                      <ShoppingCart size={20} />
+                    </button>
+                  </div>
+                </div>
+
                 {/* Content */}
-                <div className="p-4 bg-white">
-                  <h3 className="text-base font-semibold text-gray-900 mb-2 leading-tight">
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="font-bold text-blue-950 text-lg mb-2 line-clamp-2 
+                  min-h-[56px] group-hover:text-red-600 transition-colors">
                     {product.name}
                   </h3>
 
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-yellow-600 text-sm">
-                      ⭐ {product.rating}
-                    </span>
-                    <span className="text-blue-500 text-xs">
-                      ({product.reviews})
-                    </span>
+                  <div className="mt-auto flex items-end justify-between">
+                    <div>
+                      <span className="text-xs text-slate-400 mb-1 block">Price</span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xl font-bold text-red-600">
+                          ₹{product.price}
+                        </span>
+                        <span className="text-sm text-slate-400 line-through">
+                          ₹{product.mrp}
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => addToCart({ ...product, qty: 1 })}
+                      disabled={isInCart(product.id)}
+                      className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                        isInCart(product.id)
+                          ? "bg-green-100 text-green-700"
+                          : "bg-slate-100 text-blue-900 hover:bg-blue-900 hover:text-white"
+                      }`}
+                    >
+                      {isInCart(product.id) ? "Added" : "Add"}
+                    </button>
                   </div>
-
-                  <div className="mb-4">
-                    <p className="text-red-600 text-2xl font-extrabold">
-                      ₹{product.price}.00
-                    </p>
-                    <p className="text-gray-400 text-sm line-through">
-                      ₹{product.originalPrice}.00
-                    </p>
-                  </div>
-
-                 {/* Add to Cart Button */}
-                <button
-  disabled={isInCart(product.id)}
-  onClick={() =>
-    addToCart({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.image,
-      qty: 1,
-    })
-  }
-  className={`mt-3 w-full rounded-xl py-2 font-semibold transition-all
-    ${
-      isInCart(product.id)
-        ? "bg-green-500 text-white cursor-not-allowed"
-        : "bg-gradient-to-r from-red-600 to-red-700 text-white hover:from-red-700 hover:to-red-800"
-    }`}
->
-  {isInCart(product.id) ? "Added to Cart ✓" : "Add to Cart"}
-</button>
-
                 </div>
+
               </div>
             </SwiperSlide>
           ))}
         </Swiper>
 
-        {/* View All Button */}
-        <div className="text-center mt-6">
+        <div className="text-center mt-8">
           <button
-            className="mt-3 px-10 rounded-xl bg-black text-white 
-              text-xs sm:text-sm font-semibold py-2 
-              hover:bg-blue-900 transition-colors shadow-md cursor-pointer
-              active:bg-red-600"
-              onClick={goToProducts}
+            onClick={goToProducts}
+            className="px-8 py-3 bg-white border border-blue-900 text-blue-900 font-semibold rounded-full hover:bg-blue-900 hover:text-white transition-all shadow-sm hover:shadow-xl"
           >
-            View All Products →
+            View All Best Sellers
           </button>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes shimmer {
-          0% {
-            background-position: 200% center;
-          }
-          100% {
-            background-position: -200% center;
-          }
-        }
-        .animate-shimmer {
-          background-size: 200% auto;
-          animation: shimmer 3s linear infinite;
-        }
-      `}</style>
     </section>
   );
 }

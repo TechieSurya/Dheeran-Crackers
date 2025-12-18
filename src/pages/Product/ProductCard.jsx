@@ -1,180 +1,198 @@
-import { Star, Minus, Plus, ShoppingCart, Tag, Package } from "lucide-react";
+import { Star, ShoppingCart, Eye, Heart, Package } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "../../context/CartContext";
+import { useWishlist } from "../../context/WishlistContext";
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, onQuickView }) => {
   const [qty, setQty] = useState(1);
-  const discountPercent = Math.round(
-    ((product.originalPrice - product.salePrice) / product.originalPrice) * 100
-  );
 
-  const { addToCart } = useCart();
+  // ✅ SAFETY: default inStock = true
+  const isAvailable = product.inStock !== false;
+
+  const discountPercent = product.originalPrice
+    ? Math.round(
+        ((product.originalPrice - product.price) / product.originalPrice) * 100
+      )
+    : 0;
+
+  const { addToCart, cart } = useCart();
+  const { isInWishlist, toggleWishlist } = useWishlist();
+
+  const isInCart = cart.some((item) => item.id === product.id);
+
+  const handleIncrement = (e) => {
+    e.stopPropagation();
+    setQty((prev) => prev + 1);
+  };
+
+  const handleDecrement = (e) => {
+    e.stopPropagation();
+    if (qty > 1) setQty((prev) => prev - 1);
+  };
+
+  const handleAddToCart = (e) => {
+    e.stopPropagation();
+    addToCart({ ...product, qty });
+    setQty(1);
+  };
 
   return (
-    <div
-      className="group relative bg-white rounded-2xl shadow-md hover:shadow-2xl
-     overflow-hidden border-2 border-gray-100 hover:border-[#D4AF37]/30 
-     transition-all duration-300 font-family"
-    >
-      {/* Discount Badge */}
+    <div className="group bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-2xl transition-all duration-300 flex flex-col h-full overflow-hidden relative">
+      {/* 🔴 Discount Badge */}
       {discountPercent > 0 && (
-        <div
-          className="absolute top-3 left-3 z-10 bg-gradient-to-r from-red-500
-         to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg"
-        >
-          {discountPercent}% OFF
+        <div className="absolute top-4 left-4 z-20">
+          <span className="bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md">
+            -{discountPercent}%
+          </span>
         </div>
       )}
 
-      {/* Stock Badge */}
+      {/* ❤️ Wishlist */}
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleWishlist(product);
+        }}
+        className={`absolute top-4 right-4 z-20 p-2 rounded-full shadow-sm transition-all
+          ${
+            isInWishlist(product.id)
+              ? "bg-red-50 text-red-600"
+              : "bg-white text-slate-400 hover:bg-red-50 hover:text-red-600"
+          }`}
+      >
+        <Heart
+          size={18}
+          className={isInWishlist(product.id) ? "fill-current" : ""}
+        />
+      </button>
+
+      {/* 🖼️ Image */}
       <div
-  className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold ${
-    product.outOfStock
-      ? "bg-red-500 text-white"
-      : "bg-green-500 text-white"
-  }`}
->
-  {product.outOfStock ? "Out of Stock" : "In Stock"}
-</div>
-
-
-
-      {/* Product Image Container */}
-      <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
+        className="relative h-56 overflow-hidden bg-slate-50 cursor-pointer"
+        onClick={() => onQuickView(product)}
+      >
         <img
           src={product.image}
           alt={product.name}
-          className="w-full h-46 object-cover group-hover:scale-110 
-          transition-transform duration-500"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
-        {/* Gradient Overlay on Hover */}
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-black/20
-         to-transparent opacity-0 group-hover:opacity-100 
-         transition-opacity duration-300"
-        ></div>
+
+        {/* 👁️ Quick View */}
+        <div className="absolute inset-0 bg-blue-900/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onQuickView(product);
+            }}
+            className="bg-white text-blue-900 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-900 hover:text-white shadow-lg"
+          >
+            <Eye size={20} />
+          </button>
+        </div>
+
+        {/* ❌ Sold Out Overlay */}
+        {!isAvailable && (
+          <div className="absolute inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-10">
+            <span className="bg-slate-800 text-white px-4 py-1 rounded-full text-xs font-bold">
+              Sold Out
+            </span>
+          </div>
+        )}
       </div>
 
-      {/* Content */}
-      <div className="p-5 space-y-1">
-        {/* Product Title */}
+      {/* 📦 Content */}
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-center gap-1 mb-2">
+          <Star size={14} className="text-yellow-400 fill-current" />
+          <span className="text-xs font-semibold text-slate-500">
+            4.8 (120)
+          </span>
+        </div>
+
         <h3
-          className="text-md font-bold text-[#1A1A3D] group-hover:text-[#D4AF37]
-         transition-colors duration-300 line-clamp-2 min-h-[0.5rem]"
+          onClick={() => onQuickView(product)}
+          className="font-bold text-blue-950 text-lg mb-2 line-clamp-2 cursor-pointer hover:text-red-600"
         >
           {product.name}
         </h3>
 
-        {/* Rating & Reviews */}
-        <div className="flex items-center justify-between">
-  <div className="flex items-center gap-1">
-    {[...Array(5)].map((_, i) => (
-      <Star
-        key={i}
-        size={16}
-        className={
-          i < (product.rating || 4)
-            ? "fill-[#FFD700] text-[#FFD700]"
-            : "text-gray-300"
-        }
-      />
-    ))}
-  </div>
+        <div className="mt-auto">
+          {/* 💰 Price + Stock */}
+          <div className="flex items-end justify-between mb-4">
+            <div>
+              <p className="text-xs text-slate-400">Price</p>
+              <div className="flex items-center gap-2">
+                <span className="text-xl font-bold text-red-600">
+                  ₹{product.price}
+                </span>
+                {product.originalPrice && (
+                  <span className="text-sm text-slate-400 line-through">
+                    ₹{product.originalPrice}
+                  </span>
+                )}
+              </div>
+            </div>
 
-  <span className="text-xs text-gray-500">
-    ({product.reviews || 150} reviews)
-  </span>
-</div>
-
-
-        {/* Price Section */}
-        {/* Price Section */}
-<div className="bg-gradient-to-r from-[#D4AF37]/10 to-[#FF6B35]/10 rounded-xl p-3">
-  <div className="flex items-baseline gap-2 mb-1">
-    <span className="text-xl font-extrabold text-red-600">
-      ₹{product.price}
-    </span>
-    {product.mrp && (
-      <span className="text-gray-400 text-sm line-through">
-        ₹{product.mrp}
-      </span>
-    )}
-  </div>
-</div>
-
-
-        {/* Quantity Selector */}
-        <div className="flex items-center justify-between bg-gray-50 rounded-xl p-2">
-          <span className="text-xs font-semibold text-gray-700 flex items-center gap-1">
-            <Package size={16} />
-            Quantity:
-          </span>
-          <div className="flex items-center gap-2">
-            <button
-              className="w-8 h-8 flex items-center justify-center border-2 border-gray-300
-               rounded-xl hover:border-[#D4AF37] hover:bg-[#D4AF37] 
-               hover:text-white transition-all duration-300"
-              onClick={(e) => {
-                e.stopPropagation();
-                qty > 1 && setQty(qty - 1);
-              }}
-            >
-              <Minus size={16} />
-            </button>
-
-            <span className="font-bold text-lg w-8 text-center">{qty}</span>
-
-            <button
-              className="w-8 h-8 flex items-center justify-center border-2
-               border-gray-300 rounded-lg hover:border-[#D4AF37] 
-               hover:bg-[#D4AF37] hover:text-white transition-all duration-300"
-              onClick={(e) => {
-                e.stopPropagation();
-                setQty(qty + 1);
-              }}
-            >
-              <Plus size={16} />
-            </button>
+            {isAvailable ? (
+              <div className="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-md">
+                <Package size={14} />
+                <span className="text-[10px] font-bold">IN STOCK</span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1 text-red-500 bg-red-50 px-2 py-1 rounded-md">
+                <Package size={14} />
+                <span className="text-[10px] font-bold">SOLD OUT</span>
+              </div>
+            )}
           </div>
+
+          {/* 🛒 Cart Actions */}
+          {isAvailable ? (
+            <div className="flex items-center gap-3">
+              {/* Qty */}
+              <div className="flex items-center bg-slate-100 rounded-lg h-10 border">
+                <button
+                  onClick={handleDecrement}
+                  className="w-8 h-full font-bold hover:bg-slate-300  text-slate-500"
+                >
+                  −
+                </button>
+                <span className="w-8 text-center font-bold text-blue-900">
+                  {qty}
+                </span>
+                <button
+                  onClick={handleIncrement}
+                  className="w-8 h-full font-bold hover:bg-slate-300  text-slate-500"
+                >
+                  +
+                </button>
+              </div>
+
+              {/* Add to Cart */}
+              <button
+                onClick={handleAddToCart}
+                disabled={isInCart}
+                className={`flex-1 h-10 rounded-lg font-bold flex items-center justify-center gap-2
+                  ${
+                    isInCart
+                      ? "bg-green-600 text-white"
+                      : "bg-blue-900 text-white hover:bg-red-600"
+                  }`}
+              >
+                <ShoppingCart size={18} />
+                {isInCart ? "Added" : "Add"}
+              </button>
+            </div>
+          ) : (
+            <button
+              disabled
+              className="w-full h-10 bg-slate-100 text-slate-400 rounded-lg font-bold cursor-not-allowed"
+            >
+              Notify Me
+            </button>
+          )}
         </div>
-
-        {/* Add to Cart Button */}
-       <button
-  disabled={product.outOfStock}
-  onClick={(e) => {
-    e.stopPropagation();
-    if (!product.outOfStock) {
-      addToCart({
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        image: product.image,
-        qty,
-      });
-    }
-  }}
-  className={`w-full py-3 rounded-xl font-bold
-    flex items-center justify-center gap-2
-    transition-all duration-300
-    ${
-      product.outOfStock
-        ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-        : "bg-gradient-to-r from-red-600 to-red-700 text-white hover:from-red-700 hover:to-red-800"
-    }`}
->
-  <ShoppingCart size={18} />
-  <span>Add to Cart</span>
-</button>
-
-
       </div>
-
-      {/* Hover Glow Effect */}
-      <div
-        className="absolute inset-0 rounded-2xl bg-gradient-to-br 
-      from-[#D4AF37]/0 to-[#FF6B35]/0 group-hover:from-[#D4AF37]/5 
-      group-hover:to-[#FF6B35]/5 pointer-events-none transition-all duration-300"
-      ></div>
     </div>
   );
 };

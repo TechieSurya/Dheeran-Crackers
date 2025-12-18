@@ -32,6 +32,17 @@ const SliderManagement = () => {
   const [editSlide, setEditSlide] = useState(null);
   const [deleteSlide, setDeleteSlide] = useState(null);
 
+  const [editImagePreview, setEditImagePreview] = useState(null);
+  const [editImageFile, setEditImageFile] = useState(null);
+
+  const handleEditImage = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setEditImageFile(file);
+      setEditImagePreview(URL.createObjectURL(file));
+    }
+  };
+
   // Fetch sliders Live
   useEffect(() => {
     const q = query(collection(db, "Sliders"), orderBy("createdAt", "desc"));
@@ -85,43 +96,47 @@ const SliderManagement = () => {
   };
 
   return (
-    <div className="p-6 font-family">
-
+    <div className="p-6 font-family bg-slate-50 min-h-screen">
       {/* Header */}
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-semibold">Slider Management</h2>
+        <h2 className="text-3xl font-bold text-blue-950">Slider Management</h2>
 
         <button
           onClick={() => setOpenModal(true)}
-          className="flex items-center gap-1 border border-orange-400 bg-orange-50 px-4 py-2 rounded text-sm"
+          className="flex items-center gap-2 border border-red-100 bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm font-bold hover:bg-red-600 hover:text-white transition-all shadow-sm"
         >
-          <Plus size={16} /> Add Slider
+          <Plus size={18} /> Add Slider
         </button>
       </div>
 
       {/* ADD SLIDER POPUP */}
       {openModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50">
-          <div className="bg-white w-[500px] p-6 rounded-xl shadow-xl animate-fadeIn">
-
-            <h3 className="text-lg font-semibold mb-5">Add New Slide</h3>
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex justify-center items-center z-50">
+          <div className="bg-white w-[500px] p-6 rounded-2xl shadow-2xl animate-fadeIn border border-slate-100">
+            <h3 className="text-xl font-bold mb-5 text-blue-950">
+              Add New Slide
+            </h3>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm">Title</label>
+                <label className="text-xs font-bold text-slate-500 uppercase">
+                  Title
+                </label>
                 <input
                   type="text"
-                  className="w-full mt-1 bg-gray-100 p-2 rounded"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 text-gray-600"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                 />
               </div>
 
               <div>
-                <label className="text-sm">SubTitle</label>
+                <label className="text-xs font-bold text-slate-500 uppercase">
+                  SubTitle
+                </label>
                 <input
                   type="text"
-                  className="w-full mt-1 bg-gray-100 p-2 rounded"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 text-gray-600"
                   value={subTitle}
                   onChange={(e) => setSubTitle(e.target.value)}
                 />
@@ -129,35 +144,40 @@ const SliderManagement = () => {
             </div>
 
             <div className="mt-4">
-              <label className="text-sm">Description</label>
+              <label className="text-xs font-bold text-slate-500 uppercase">
+                Description
+              </label>
               <textarea
-                className="w-full mt-1 bg-gray-100 p-2 rounded h-20"
+                className="w-full mt-1 bg-slate-50 border border-slate-200 p-2 text-gray-600
+                rounded-lg h-20 focus:outline-none focus:ring-2 focus:ring-blue-100"
                 value={desc}
                 onChange={(e) => setDesc(e.target.value)}
               ></textarea>
             </div>
 
             <div className="mt-4">
-              <label className="text-sm">Slider Image</label>
+              <label className="text-xs font-bold text-slate-500 uppercase">
+                Slider Image
+              </label>
 
               <div className="flex items-center gap-3 mt-2">
-                <label className="flex items-center gap-2 cursor-pointer bg-gray-100 px-4 py-2 rounded border">
+                <label
+                  className="flex items-center gap-2 cursor-pointer bg-slate-50
+                 hover:bg-slate-100 px-4 py-2 rounded-lg border border-slate-200 text-sm font-bold text-slate-600 transition-colors "
+                >
                   <UploadCloud size={18} />
                   Upload Image
                   <input type="file" className="hidden" onChange={handleImage} />
                 </label>
               </div>
 
-              <div className="mt-4 w-full h-40 bg-gray-100 flex justify-center items-center rounded">
+              <div className="mt-4 w-full h-40 bg-slate-50 border border-dashed border-slate-300 flex justify-center items-center rounded-xl overflow-hidden">
                 {imagePreview ? (
-                  <img
-                    src={imagePreview}
-                    className="w-full h-full object-cover rounded"
-                  />
+                  <img src={imagePreview} className="w-full h-full object-cover" />
                 ) : (
-                  <div className="text-gray-500 flex flex-col items-center">
+                  <div className="text-slate-400 flex flex-col items-center">
                     <UploadCloud size={30} />
-                    <p>Click "Upload Image"</p>
+                    <p className="text-xs font-bold mt-2">Click "Upload Image"</p>
                   </div>
                 )}
               </div>
@@ -166,45 +186,63 @@ const SliderManagement = () => {
             <div className="flex justify-end gap-3 mt-6">
               <button
                 onClick={() => setOpenModal(false)}
-                className="px-4 py-2 bg-gray-200 rounded"
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg font-bold text-sm transition-colors"
               >
                 Cancel
               </button>
 
               <button
                 onClick={handleAddSlider}
-                className="px-4 py-2 bg-orange-500 text-white rounded cursor-pointer"
+                className="px-4 py-2 bg-blue-900 hover:bg-blue-950 text-white rounded-lg font-bold text-sm transition-colors shadow-md"
               >
                 Add Slider
               </button>
             </div>
-
           </div>
         </div>
       )}
 
       {/* SLIDER LIST */}
-      <div className="mt-10 space-y-5">
+      <div className="mt-8 space-y-4">
         {sliders.map((item, index) => (
           <div
             key={item.id}
-            className="bg-gray-200 p-4 rounded-lg flex justify-between items-start"
+            className="bg-white border border-slate-200 p-4 rounded-xl flex justify-between items-start shadow-sm hover:shadow-md transition-all group"
           >
             <div>
-              <h4 className="font-semibold">Slider {index + 1}</h4>
-              <p>Title: {item.title}</p>
-              <p>Desc: {item.desc}</p>
+              <h4 className="font-bold text-blue-900 text-lg mb-1">
+                Slider {index + 1}
+              </h4>
+              <p className="text-sm font-bold text-slate-700">
+                Title: <span className="font-normal">{item.title}</span>
+              </p>
+              <p className="text-sm text-slate-500 max-w-md">{item.desc}</p>
             </div>
 
             <img
               src={item.imageUrl}
-              className="w-40 h-24 object-cover rounded bg-white"
+              className="w-40 h-24 object-cover rounded-lg bg-slate-100 border border-slate-100"
             />
 
-            <div className="flex gap-3 mt-2">
-              <Eye className="cursor-pointer" onClick={() => setPreviewSlide(item)} />
-              <Pencil className="cursor-pointer" onClick={() => setEditSlide(item)} />
-              <Trash className="cursor-pointer text-red-600" onClick={() => setDeleteSlide(item)} />
+            <div className="flex gap-2">
+              <button
+                className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-colors"
+                onClick={() => setPreviewSlide(item)}
+              >
+                <Eye size={20} />
+              </button>
+              <button
+                className="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-full transition-colors"
+                onClick={() => setEditSlide(item)}
+              >
+                <Pencil size={20} />
+              </button>
+              <button
+                className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors"
+                onClick={() => setDeleteSlide(item)}
+              >
+                <Trash size={20} />
+              </button>
             </div>
           </div>
         ))}
@@ -212,124 +250,200 @@ const SliderManagement = () => {
 
       {/* PREVIEW POPUP */}
       {previewSlide && (
-        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-          <div className="bg-white w-[500px] p-6 rounded-xl shadow-xl">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex justify-center items-center z-50">
+          <div className="bg-white w-[600px] p-6 rounded-2xl shadow-2xl animate-fadeIn">
+            <div className="relative w-full h-64 rounded-xl overflow-hidden mb-6 shadow-md">
+              <img src={previewSlide.imageUrl} className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div className="absolute bottom-4 left-4 text-white">
+                <h4 className="font-bold text-2xl">{previewSlide.title}</h4>
+                <p className="text-white/80 text-sm font-medium">{previewSlide.subTitle}</p>
+              </div>
+            </div>
 
-            <img
-              src={previewSlide.imageUrl}
-              className="w-full h-60 object-cover rounded mb-4"
-            />
+            <p className="text-slate-600 text-sm leading-relaxed">
+              {previewSlide.desc}
+            </p>
 
-            <h4 className="font-bold text-xl mb-2">{previewSlide.title}</h4>
-            <p className="text-gray-600">{previewSlide.subTitle}</p>
-            <p className="mt-2">{previewSlide.desc}</p>
-
-            <button
-              onClick={() => setPreviewSlide(null)}
-              className="mt-5 px-5 py-2 bg-red-500 text-white rounded"
-            >
-              Close
-            </button>
-
+            <div className="flex justify-end mt-6">
+              <button
+                onClick={() => setPreviewSlide(null)}
+                className="px-6 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg transition-colors"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
 
       {/* EDIT POPUP */}
       {editSlide && (
-        <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50">
-          <div className="bg-white w-[500px] p-6 rounded-xl shadow-xl">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex justify-center 
+        items-center z-50">
+          <div className="bg-white w-[500px] p-6 rounded-2xl shadow-2xl 
+h-[500px] overflow-y-auto border border-slate-200 
+scrollbar-thin scrollbar-track-slate-100 scrollbar-thumb-slate-100">
+            <h3 className="text-xl font-bold mb-5 text-blue-950">Edit Slide</h3>
 
-            <h3 className="text-lg font-semibold mb-5">Edit Slide</h3>
+            <div className="space-y-4">
+              <div>
+                <label className="text-xs font-bold text-slate-500 uppercase">
+                  Title
+                </label>
+                <input
+                  type="text"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 p-2 rounded-lg
+                  text-black"
+                  value={editSlide.title}
+                  onChange={(e) =>
+                    setEditSlide({ ...editSlide, title: e.target.value })
+                  }
+                />
+              </div>
 
-            <input
-              type="text"
-              className="w-full bg-gray-100 p-2 rounded mb-3"
-              value={editSlide.title}
-              onChange={(e) =>
-                setEditSlide({ ...editSlide, title: e.target.value })
-              }
-            />
+              <div>
+                <label className="text-xs font-bold text-slate-500 uppercase">
+                  SubTitle
+                </label>
+                <input
+                  type="text"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 p-2 
+                  text-black rounded-lg"
+                  value={editSlide.subTitle}
+                  onChange={(e) =>
+                    setEditSlide({ ...editSlide, subTitle: e.target.value })
+                  }
+                />
+              </div>
 
-            <input
-              type="text"
-              className="w-full bg-gray-100 p-2 rounded mb-3"
-              value={editSlide.subTitle}
-              onChange={(e) =>
-                setEditSlide({ ...editSlide, subTitle: e.target.value })
-              }
-            />
+              <div>
+                <label className="text-xs font-bold text-slate-500 uppercase">
+                  Description
+                </label>
+                <textarea
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 p-2 
+                  rounded-lg h-34 text-black"
+                  value={editSlide.desc}
+                  onChange={(e) =>
+                    setEditSlide({ ...editSlide, desc: e.target.value })
+                  }
+                ></textarea>
+              </div>
+            </div>
 
-            <textarea
-              className="w-full bg-gray-100 p-2 rounded h-20"
-              value={editSlide.desc}
-              onChange={(e) =>
-                setEditSlide({ ...editSlide, desc: e.target.value })
-              }
-            ></textarea>
+            {/* EDIT IMAGE */}
+            <div className="mt-4">
+              <label className="text-xs font-bold text-slate-500 uppercase">
+                Slider Image
+              </label>
+
+              <div className="flex items-center gap-3 mt-2">
+                <label
+                  className="flex items-center gap-2 cursor-pointer bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-lg border border-slate-200 text-sm font-bold text-slate-600 transition-colors"
+                >
+                  <UploadCloud size={18} />
+                  Change Image
+                  <input type="file" className="hidden" onChange={handleEditImage} />
+                </label>
+              </div>
+
+              <div className="mt-4 w-full h-40 bg-slate-50 border border-dashed border-slate-300 flex justify-center items-center rounded-xl overflow-hidden">
+                {editImagePreview ? (
+                  <img src={editImagePreview} className="w-full h-full object-cover" />
+                ) : (
+                  <img src={editSlide.imageUrl} className="w-full h-full object-cover" />
+                )}
+              </div>
+            </div>
 
             <div className="flex justify-end gap-3 mt-6">
               <button
-                onClick={() => setEditSlide(null)}
-                className="px-4 py-2 bg-gray-200 rounded"
+                onClick={() => {
+                  setEditSlide(null);
+                  setEditImagePreview(null);
+                  setEditImageFile(null);
+                }}
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-lg text-sm"
               >
                 Cancel
               </button>
 
               <button
                 onClick={async () => {
+                  let newImageUrl = editSlide.imageUrl;
+
+                  if (editImageFile) {
+                    const oldRef = ref(storage, editSlide.imageUrl);
+                    await deleteObject(oldRef).catch(() => null);
+
+                    const imgRef = ref(
+                      storage,
+                      `Sliders/${Date.now()}-${editImageFile.name}`
+                    );
+                    await uploadBytes(imgRef, editImageFile);
+                    newImageUrl = await getDownloadURL(imgRef);
+                  }
+
                   await updateDoc(doc(db, "Sliders", editSlide.id), {
                     title: editSlide.title,
                     subTitle: editSlide.subTitle,
                     desc: editSlide.desc,
+                    imageUrl: newImageUrl,
                   });
+
+                  setEditImagePreview(null);
+                  setEditImageFile(null);
                   setEditSlide(null);
                 }}
-                className="px-4 py-2 bg-green-600 text-white rounded"
+                className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg text-sm shadow-md"
               >
                 Save Changes
               </button>
             </div>
-
           </div>
         </div>
       )}
 
       {/* DELETE POPUP */}
       {deleteSlide && (
-        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-          <div className="bg-white w-[400px] p-6 rounded-xl text-center shadow-xl">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex justify-center items-center z-50">
+          <div className="bg-white w-[400px] p-6 rounded-2xl text-center shadow-xl">
+            <div className="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Trash size={32} />
+            </div>
 
-            <h3 className="text-lg font-semibold mb-3">Delete Slider?</h3>
-            <p className="text-gray-600 mb-4">
-              Are you sure you want to delete <b>{deleteSlide.title}</b>?
+            <h3 className="text-lg font-bold mb-2 text-slate-800">
+              Delete Slider?
+            </h3>
+            <p className="text-slate-500 mb-6 text-sm">
+              Are you sure you want to delete{" "}
+              <b className="text-slate-800">{deleteSlide.title}</b>? This action
+              cannot be undone.
             </p>
 
             <div className="flex justify-center gap-4">
               <button
                 onClick={() => setDeleteSlide(null)}
-                className="px-4 py-2 bg-gray-300 rounded"
+                className="px-6 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-lg text-sm transition-colors"
               >
                 Cancel
               </button>
 
               <button
                 onClick={async () => {
-                  // Delete image from storage
                   const fileRef = ref(storage, deleteSlide.imageUrl);
                   await deleteObject(fileRef).catch(() => null);
 
-                  // Delete Firestore record
                   await deleteDoc(doc(db, "Sliders", deleteSlide.id));
 
                   setDeleteSlide(null);
                 }}
-                className="px-4 py-2 bg-red-600 text-white rounded"
+                className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-sm shadow-md transition-colors"
               >
-                Delete
+                Yes, Delete
               </button>
             </div>
-
           </div>
         </div>
       )}
