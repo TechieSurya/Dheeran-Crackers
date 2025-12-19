@@ -58,7 +58,7 @@ const CartPopup = () => {
   const total = subtotal + shipping;
 
   /* ================= WHATSAPP ================= */
-  const whatsappNumber = "919500694734";
+  const whatsappNumber = "91987654321";
 
   const whatsappMessage = `
 🧨 *New Crackers Order* 🧨

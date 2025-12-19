@@ -22,12 +22,11 @@ const InputField = ({
   required = false,
 }) => (
   <div className="flex flex-col">
-    <label htmlFor={name} className="mb-1 text-sm font-medium text-gray-700">
+    <label className="mb-1 text-sm font-medium text-gray-700">
       {label} {required && <span className="text-red-500">*</span>}
     </label>
     <input
       type={type}
-      id={name}
       name={name}
       value={value}
       onChange={onChange}
@@ -46,10 +45,10 @@ const AddProduct = () => {
 
   const editingProduct = location.state?.editingProduct || null;
 
-  const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [images, setImages] = useState([]);
+  const [videos, setVideos] = useState([]);
 
-  // 🔥 CATEGORIES FROM FIRESTORE
   const [categories, setCategories] = useState([]);
   const [newCategory, setNewCategory] = useState("");
 
@@ -62,7 +61,14 @@ const AddProduct = () => {
     price: "",
     sortOrder: "",
     image: "",
-    mediaType: "image",
+    images: [],
+    videos: [],
+
+    highlights: "",
+    safety: "",
+    description: "",
+    moreInfo: "",
+
     isFestivalSpecial: false,
     isMostLoved: false,
     outOfStock: false,
@@ -70,17 +76,12 @@ const AddProduct = () => {
     hideProduct: false,
   });
 
-  const [fileType, setFileType] = useState("image");
-
-  // 🔥 PREFILL EDIT DATA
   useEffect(() => {
     if (editingProduct) {
       setProduct(editingProduct);
-      setFileType(editingProduct.mediaType || "image");
     }
   }, [editingProduct]);
 
-  // 🔥 GET CATEGORIES FROM FIRESTORE
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "categories"), (snap) => {
       const list = snap.docs.map((d) => ({
@@ -97,71 +98,53 @@ const AddProduct = () => {
     setProduct({ ...product, [name]: type === "checkbox" ? checked : value });
   };
 
-  // ➕ ADD NEW CATEGORY
   const handleAddCategory = async () => {
     if (!newCategory.trim()) return alert("Enter category name");
-
-    await addDoc(collection(db, "categories"), {
-      name: newCategory.trim(),
-    });
-
+    await addDoc(collection(db, "categories"), { name: newCategory.trim() });
     setNewCategory("");
   };
 
-  // ❌ REMOVE CATEGORY
   const handleRemoveCategory = async (id) => {
     const ok = window.confirm("Delete this category?");
-    if (!ok) return;
-    await deleteDoc(doc(db, "categories", id));
+    if (ok) await deleteDoc(doc(db, "categories", id));
   };
 
-  const handleFileChange = (e) => {
-    if (e.target.files[0]) setFile(e.target.files[0]);
-  };
+  const uploadAllMedia = async () => {
+    const storage = getStorage(db.app);
 
-  const uploadFile = async () => {
-    if (!file) return product.image;
+    const uploadFiles = async (files, folder) => {
+      const uploads = files.map(async (file, i) => {
+        const ext = file.name.split(".").pop();
+        const fileName = `${product.productCode}-${Date.now()}-${i}.${ext}`;
+        const mediaRef = ref(storage, `products/${product.productCode}/${folder}/${fileName}`);
+        await uploadBytes(mediaRef, file);
+        return await getDownloadURL(mediaRef);
+      });
+      return Promise.all(uploads);
+    };
 
-    setUploading(true);
+    const imageURLs = images.length ? await uploadFiles(images, "images") : [];
+    const videoURLs = videos.length ? await uploadFiles(videos, "videos") : [];
 
-    try {
-      const ext = file.name.split(".").pop();
-      const fileName = `${product.productCode}-${Date.now()}.${ext}`;
-      const storageRef = ref(
-        getStorage(db.app),
-        `products/${product.productCode}/${fileName}`
-      );
-
-      await uploadBytes(storageRef, file);
-      const url = await getDownloadURL(storageRef);
-      setUploading(false);
-      return url;
-    } catch (err) {
-      console.error(err);
-      alert("Upload failed");
-      setUploading(false);
-      return null;
-    }
+    return {
+      image: imageURLs[0] || product.image,
+      images: imageURLs,
+      videos: videoURLs,
+    };
   };
 
   const handleSaveProduct = async () => {
-    if (!product.category || !product.productCode || !product.name || !product.price) {
+    if (!product.category || !product.productCode || !product.name || !product.price)
       return alert("Fill all required * fields!");
-    }
-
-    if (!editingProduct && !file) {
-      return alert(`Upload product ${fileType}`);
-    }
-
-    if (!window.confirm(editingProduct ? "Update product?" : "Save product?")) return;
 
     setUploading(true);
-    const imageUrl = await uploadFile();
-    if (!imageUrl) return setUploading(false);
 
+    const uploaded = await uploadAllMedia();
     const finalData = {
       ...product,
-      image: imageUrl,
+      image: uploaded.image,
+      images: uploaded.images,
+      videos: uploaded.videos,
       updatedAt: new Date(),
     };
 
@@ -169,19 +152,14 @@ const AddProduct = () => {
       if (editingProduct) {
         await updateDoc(doc(db, "products", editingProduct.id), finalData);
         alert("Updated!");
-        navigate("/admin/products");
       } else {
-        const res = await addProduct({
-          ...finalData,
-          rating: 4,
-          reviews: Math.floor(Math.random() * 200) + 100,
-        });
-        res.success ? alert(res.message) : alert(res.message);
-        navigate("/admin/products");
+        await addProduct(finalData);
+        alert("Saved Successfully!");
       }
+      navigate("/admin/products");
     } catch (err) {
+      alert("Error saving product!");
       console.log(err);
-      alert("Error occurred");
     } finally {
       setUploading(false);
     }
@@ -194,13 +172,15 @@ const AddProduct = () => {
       </h1>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        {/* LEFT BLOCK */}
         <div className="md:col-span-2 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
           <h2 className="text-xl font-bold mb-6 text-blue-900 border-b pb-2">
             Product Information
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* CATEGORY DROPDOWN */}
+
             <div className="flex flex-col">
               <label className="text-sm font-bold text-slate-700">
                 Select Category <span className="text-red-500">*</span>
@@ -227,37 +207,32 @@ const AddProduct = () => {
             <InputField label="Unit (Per)" name="per" value={product.per} onChange={handleChange} />
             <InputField label="MRP (₹)" name="mrp" value={product.mrp} onChange={handleChange} />
             <InputField label="Selling Price (₹)" name="price" value={product.price} onChange={handleChange} required />
+
+            <InputField label="Highlights (comma separated)" name="highlights" value={product.highlights} onChange={handleChange} />
+            <InputField label="Safety Message" name="safety" value={product.safety} onChange={handleChange} />
+            <InputField label="Description" name="description" value={product.description} onChange={handleChange} />
+            <InputField label="More Information" name="moreInfo" value={product.moreInfo} onChange={handleChange} />
+
           </div>
 
-          {/* Upload Area */}
           <h2 className="text-xl font-bold mt-8 mb-4 text-blue-900 border-b pb-2">
-            Image / Video Upload
+            Upload Media
           </h2>
 
-          <div className="flex gap-4 items-center mb-4">
-            <label className="font-bold text-sm text-slate-700">Media Type:</label>
-            <select
-              value={fileType}
-              onChange={(e) => setFileType(e.target.value)}
-              className="border p-2 rounded-lg text-slate-700"
-            >
-              <option value="image">Image</option>
-              <option value="video">Video</option>
-            </select>
-          </div>
+          <label className="font-bold text-sm text-slate-700">Select Images</label>
+          <input multiple type="file" accept="image/*" onChange={(e) => setImages(Array.from(e.target.files))} className="bg-gray-100 text-black py-4 px-3 rounded-2xl shadow mb-3" />
 
-          <input type="file" accept={fileType === "image" ? "image/*" : "video/*"} 
-          onChange={handleFileChange} className="bg-gray-100 text-black py-4 px-3 rounded-2xl shadow"/>
+          <label className="font-bold text-sm text-slate-700">Select Videos</label>
+          <input multiple type="file" accept="video/*" onChange={(e) => setVideos(Array.from(e.target.files))} className="bg-gray-100 text-black py-4 px-3 rounded-2xl shadow" />
 
-          {file && (
-            <p className="text-sm text-green-600">Selected: {file.name}</p>
-          )}
         </div>
 
-        {/* CATEGORY MANAGE PANEL */}
+        {/* RIGHT SIDE SETTINGS */}
         <div className="bg-white p-8 rounded-xl border space-y-8 h-fit">
           <div>
-            <h2 className="font-bold text-xl border-b pb-2 mb-4 text-blue-900 ">Manage Categories</h2>
+            <h2 className="font-bold text-xl border-b pb-2 mb-4 text-blue-900">
+              Manage Categories
+            </h2>
             <InputField label="New Category" value={newCategory} onChange={(e) => setNewCategory(e.target.value)} />
             <button onClick={handleAddCategory} className="bg-blue-900 text-white px-4 py-2 w-full mt-3 rounded-lg">
               Add Category
@@ -276,12 +251,10 @@ const AddProduct = () => {
           </div>
 
           <div>
-            <h2 className="font-bold text-xl border-b pb-2 mb-4 text-blue-900 ">
+            <h2 className="font-bold text-xl border-b pb-2 mb-4 text-blue-900">
               Product Settings
             </h2>
-
-            <div className="flex flex-col gap-2 text-sm bg-blue-50 p-4 rounded-lg border
-            text-black">
+            <div className="flex flex-col gap-2 text-sm bg-blue-50 p-4 rounded-lg border text-black">
               <label><input type="checkbox" name="isFestivalSpecial" checked={product.isFestivalSpecial} onChange={handleChange}/> Festival Special</label>
               <label><input type="checkbox" name="isMostLoved" checked={product.isMostLoved} onChange={handleChange}/> Most Loved</label>
               <label><input type="checkbox" name="outOfStock" checked={product.outOfStock} onChange={handleChange}/> Out Of Stock</label>
@@ -290,6 +263,7 @@ const AddProduct = () => {
             </div>
           </div>
         </div>
+
       </div>
 
       <div className="flex justify-end gap-4 mt-8">

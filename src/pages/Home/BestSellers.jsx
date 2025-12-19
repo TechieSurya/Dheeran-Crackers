@@ -14,6 +14,7 @@ import { useProducts } from "../../admin/ProductContext";
 
 export default function BestSellers() {
   const { products, loading } = useProducts();
+  
   const { cart, addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const navigate = useNavigate();
@@ -37,7 +38,7 @@ export default function BestSellers() {
   };
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden font-body">
+    <section className="py-24 bg-white relative overflow-hidden font-family">
       <div className="container-custom mx-auto px-6 relative z-10">
 
         {/* Header */}
@@ -45,7 +46,7 @@ export default function BestSellers() {
           <span className="text-red-600 font-bold tracking-widest uppercase text-sm mb-3 block">
             Customer Favorites
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold font-heading mb-6 text-blue-950">
+          <h2 className="text-4xl md:text-5xl font-bold  mb-6 text-blue-950">
             Best Selling <span className="text-red-600">Products</span>
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed">
@@ -115,6 +116,10 @@ export default function BestSellers() {
                       className="bg-white text-blue-900 w-10 h-10 rounded-full 
                       flex items-center justify-center hover:bg-blue-900 hover:text-white transition-all shadow-lg transform translate-y-4 group-hover:translate-y-0 duration-300 delay-75"
                       title="Quick View"
+                       onClick={(e) => {
+              e.stopPropagation();
+              navigate(`/products/${product.id}`);
+            }}
                     >
                       <Eye size={20} />
                     </button>

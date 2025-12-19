@@ -26,6 +26,7 @@ import { ProductProvider } from "./admin/ProductContext";
 import { OrderProvider } from "./admin/OrderContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import OrderManagement from "./admin/OrderManagement";
+import ProductDetails from "./pages/Product/ProductDetails";
 
 // Scroll To Top on Route Change
 const ScrollToTopOnNavigate = () => {
@@ -65,6 +66,7 @@ function App() {
                       <Route path="/" element={<Home />} />
                       <Route path="/about" element={<Aboutpage />} />
                       <Route path="/products" element={<ProductPage />} />
+                      <Route path="/products/:id" element={<ProductDetails />} />
                       <Route path="/contact" element={<ContactPage />} />
                       <Route path="/admin-login" element={<Login />} />
 

@@ -3,7 +3,13 @@ import { Star, ShoppingCart, Eye, ArrowRight } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import { db } from "../../firebaseConfig";
-import { collection, query, orderBy, limit, onSnapshot } from "firebase/firestore";
+import {
+  collection,
+  query,
+  orderBy,
+  limit,
+  onSnapshot,
+} from "firebase/firestore";
 
 export default function NewArrivalsPreview() {
   const { addToCart } = useCart();
@@ -45,7 +51,8 @@ export default function NewArrivalsPreview() {
             Fresh <span className="text-red-600">Arrivals</span>
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto text-lg">
-            Be the first to experience our latest additions. Fresh stock, premium quality, and exciting new effects.
+            Be the first to experience our latest additions. Fresh stock,
+            premium quality, and exciting new effects.
           </p>
         </div>
 
@@ -76,6 +83,10 @@ export default function NewArrivalsPreview() {
                   <button
                     className="bg-white text-blue-900 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-900 hover:text-white transition-all shadow-lg"
                     title="Quick View"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/products/${item.id}`);
+                    }}
                   >
                     <Eye size={20} />
                   </button>
@@ -135,7 +146,10 @@ export default function NewArrivalsPreview() {
             className="inline-flex items-center gap-2 text-red-600 font-bold hover:text-red-700 transition-colors group"
           >
             View All New Arrivals
-            <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            <ArrowRight
+              size={20}
+              className="group-hover:translate-x-1 transition-transform"
+            />
           </button>
         </div>
       </div>

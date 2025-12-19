@@ -49,14 +49,20 @@ const Hero = () => {
 
   if (slides.length === 0)
     return (
-      <div className="h-screen w-full flex items-center justify-center bg-white">
-        <div className="w-16 h-16 border-4 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+      <div
+        className="h-screen w-full flex items-center justify-center bg-white
+      font-family"
+      >
+        <div
+          className="w-16 h-16 border-4 border-red-600 border-t-transparent 
+        rounded-full animate-spin"
+        ></div>
       </div>
     );
 
   return (
     <div
-      className="relative w-full h-screen overflow-hidden bg-white font-body"
+      className="relative w-full h-screen overflow-hidden bg-white "
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -64,8 +70,9 @@ const Hero = () => {
       {slides.map((slide, index) => (
         <div
           key={slide.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
-            }`}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
+          }`}
         >
           {/* Background Image with Parallax & Light Overlay */}
           <div className="absolute inset-0 bg-white/20 z-10"></div>
@@ -74,18 +81,28 @@ const Hero = () => {
             className="absolute inset-0 bg-cover bg-center transition-transform duration-[8000ms] "
             style={{
               backgroundImage: `url(${slide.imageUrl})`,
-              transform: `scale(${index === currentSlide ? 1.1 : 1}) translateY(${scrollY * 0.5}px)`,
+              transform: `scale(${
+                index === currentSlide ? 1.1 : 1
+              }) translateY(${scrollY * 0.5}px)`,
             }}
           />
 
           {/* Light Overlay Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/70 to-transparent z-10"></div>
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-white/95 
+          via-white/70 to-transparent z-10"
+          ></div>
 
           {/* Content */}
           <div className="absolute inset-0 flex items-center container-custom mx-auto z-20">
-            <div className={`max-w-2xl px-6 text-slate-800 transition-all duration-1000 transform ${index === currentSlide ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0"
-              }`}>
-
+            <div
+              className={`max-w-2xl px-6 text-slate-800 transition-all
+             duration-1000 transform ${
+               index === currentSlide
+                 ? "translate-x-0 opacity-100"
+                 : "-translate-x-10 opacity-0"
+             }`}
+            >
               <span className="inline-block px-4 py-1 mb-6 border border-blue-900/30 rounded-full text-blue-900 text-sm font-bold tracking-wider uppercase bg-white/80 backdrop-blur-sm shadow-sm">
                 Premium Collection
               </span>
@@ -95,12 +112,12 @@ const Hero = () => {
               </h1>
 
               <p className="text-xl md:text-xl text-slate-600 mb-6 font-medium leading-relaxed max-w-xl">
-  {slide.subTitle}
-</p>
+                {slide.subTitle}
+              </p>
 
-<p className="text-base md:text-lg text-slate-500 mb-10 leading-relaxed max-w-xl">
-  {slide.desc}
-</p>
+              <p className="text-base md:text-lg text-slate-500 mb-10 leading-relaxed max-w-xl">
+                {slide.desc}
+              </p>
 
               <div className="flex gap-4 flex-wrap">
                 <button
@@ -108,7 +125,10 @@ const Hero = () => {
                   className="px-8 py-4 bg-red-600 text-white rounded-full font-bold text-lg shadow-lg shadow-red-600/20 hover:bg-red-700 transform hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 group"
                 >
                   Shop Now
-                  <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight
+                    size={20}
+                    className="group-hover:translate-x-1 transition-transform"
+                  />
                 </button>
 
                 <button
@@ -129,10 +149,11 @@ const Hero = () => {
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`transition-all duration-300 rounded-full shadow-sm ${index === currentSlide
-              ? "w-8 h-2 bg-red-600"
-              : "w-2 h-2 bg-slate-300 hover:bg-slate-400"
-              }`}
+            className={`transition-all duration-300 rounded-full shadow-sm ${
+              index === currentSlide
+                ? "w-8 h-2 bg-red-600"
+                : "w-2 h-2 bg-slate-300 hover:bg-slate-400"
+            }`}
           />
         ))}
       </div>
