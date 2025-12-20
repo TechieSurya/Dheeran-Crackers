@@ -87,6 +87,12 @@ const ProductDetails = () => {
             <h1 className="text-4xl font-extrabold text-blue-900 mb-4">
               {product.name}
             </h1>
+            {/* PRODUCT CODE ADDED HERE */}
+  {product.productCode && (
+    <p className="text-sm font-bold text-slate-500 mb-4 tracking-wide uppercase">
+      Item Code: <span className="text-blue-600">{product.productCode}</span>
+    </p>
+  )}
 
             <div className="flex items-center gap-4 mb-4">
               <span className="text-3xl text-red-600 font-extrabold">
