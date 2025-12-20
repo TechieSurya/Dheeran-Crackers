@@ -174,62 +174,97 @@ const SliderManagement = () => {
         ))}
       </div>
 
-      {/* MODAL - Add & Edit (Unified) */}
+      {/* MODAL - Compact & Attractive Version */}
       {openModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex justify-center items-center z-50 p-4">
-          <div className="bg-white w-full max-w-xl rounded-[2.5rem] shadow-2xl overflow-hidden animate-in zoom-in duration-300">
-            <div className={`${isEditing ? 'bg-amber-500' : 'bg-red-600'} p-8 text-white flex justify-between items-center transition-colors duration-500`}>
-              <div>
-                <h3 className="text-2xl font-black  uppercase">
-                  {isEditing ? 'Update Slide' : 'Create New Slide'}
-                </h3>
-                <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest">{isEditing ? 'Editing Mode Active' : 'Adding to Homepage'}</p>
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-md flex justify-center items-center z-50 p-4">
+          <div className="bg-white w-full max-w-xl rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] overflow-hidden animate-in fade-in zoom-in duration-300 border border-white/20">
+            
+            {/* Compact Header */}
+            <div className={`relative p-6 text-white ${isEditing ? 'bg-gradient-to-r from-amber-500 to-orange-600' : 'bg-gradient-to-r from-red-600 to-red-700'}`}>
+              <div className="relative z-10 flex justify-between items-center">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-white/70 block mb-1">Banner Editor</span>
+                  <h3 className="text-xl font-black italic tracking-tighter uppercase">
+                    {isEditing ? 'Modify Slide' : 'New Creation'}
+                  </h3>
+                </div>
+                <button onClick={resetForm} className="p-2 bg-black/10 hover:bg-black/20 rounded-xl transition-all">
+                  <X size={20}/>
+                </button>
               </div>
-              <button onClick={resetForm} className="p-2 hover:bg-white/10 rounded-full transition-all"><X/></button>
             </div>
             
-            <div className="p-8">
-              <div className="grid grid-cols-2 gap-4 mb-4">
+            <div className="p-6 bg-slate-50/50">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                {/* Title */}
                 <div className="space-y-1">
-                  <label className="text-sm font-black text-slate-500 uppercase tracking-widest ml-1">Main Headline</label>
-                  <input type="text" className="w-full bg-slate-200 border-none p-3 rounded-xl focus:ring-2 focus:ring-blue-100 outline-none font-bold" value={title} onChange={(e)=>setTitle(e.target.value)} />
+                  <label className="text-sm font-black text-slate-700 uppercase tracking-widest ml-1">Main Title</label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-white border border-slate-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none font-bold text-slate-700 text-sm transition-all shadow-sm" 
+                    value={title} 
+                    onChange={(e)=>setTitle(e.target.value)} 
+                  />
                 </div>
+
+                {/* Subtitle */}
                 <div className="space-y-1">
-                  <label className="text-sm font-black text-slate-500 uppercase tracking-widest ml-1">Small Sub-title</label>
-                  <input type="text" className="w-full bg-slate-200 border-none p-3 rounded-xl focus:ring-2 focus:ring-blue-100 outline-none font-bold" value={subTitle} onChange={(e)=>setSubTitle(e.target.value)} />
+                  <label className="text-sm  font-black text-slate-700 uppercase tracking-widest ml-1">Badge Text</label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-white border border-slate-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none font-bold text-slate-700 text-sm transition-all shadow-sm" 
+                    value={subTitle} 
+                    onChange={(e)=>setSubTitle(e.target.value)} 
+                  />
                 </div>
               </div>
 
-              <div className="space-y-1 mb-6">
-                <label className="text-sm font-black text-slate-500 uppercase tracking-widest ml-1">Brief Description</label>
-                <textarea className="w-full bg-slate-200 border-none p-3 rounded-xl h-24 focus:ring-2 focus:ring-blue-100 outline-none font-medium text-slate-600" value={desc} onChange={(e)=>setDesc(e.target.value)} />
+              {/* Compact Description */}
+              <div className="space-y-1 mb-4">
+                <label className="text-sm  font-black text-slate-700 uppercase tracking-widest ml-1">Description</label>
+                <textarea 
+                  className="w-full bg-white border border-slate-200 p-3 rounded-xl h-20 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none font-medium text-slate-600 text-sm transition-all shadow-sm resize-none" 
+                  value={desc} 
+                  onChange={(e)=>setDesc(e.target.value)} 
+                />
               </div>
 
-              <label className="group relative w-full h-44 bg-slate-200 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center justify-center cursor-pointer hover:bg-blue-50 transition-all overflow-hidden">
-                {imagePreview ? (
-                  <div className="w-full h-full relative">
-                    <img src={imagePreview} className="w-full h-full object-cover" alt="Preview" />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
-                      <p className="text-white font-black text-xs uppercase tracking-tighter">Click to Change Image</p>
+              {/* Small Image Preview Area */}
+              <div className="space-y-1">
+                <label className="text-sm  font-black text-slate-700 uppercase tracking-widest ml-1 mb-1 block">Banner Visual</label>
+                <label className="relative group w-full h-32 bg-white border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-blue-50/50 hover:border-blue-400 transition-all overflow-hidden">
+                  {imagePreview ? (
+                    <div className="w-full h-full relative">
+                      <img src={imagePreview} className="w-full h-full object-cover" alt="Preview" />
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
+                        <p className="text-white font-black text-[10px] uppercase">Change Image</p>
+                      </div>
                     </div>
-                  </div>
-                ) : (
-                  <>
-                    <div className="p-4 bg-white rounded-2xl shadow-sm text-blue-600 mb-2 group-hover:scale-110 transition-transform"><UploadCloud/></div>
-                    <span className="text-xs font-black text-slate-400 uppercase tracking-widest">Select Banner Image</span>
-                  </>
-                )}
-                <input type="file" className="hidden" onChange={handleImage} />
-              </label>
+                  ) : (
+                    <div className="flex flex-col items-center">
+                      <UploadCloud size={24} className="text-slate-400 mb-1"/>
+                      <p className="text-[10px] font-black text-slate-700 uppercase">Upload Banner</p>
+                    </div>
+                  )}
+                  <input type="file" className="hidden" onChange={handleImage} />
+                </label>
+              </div>
 
-              <div className="flex gap-3 mt-8">
-                <button onClick={resetForm} className="flex-1 py-4 bg-black text-white rounded-2xl font-black uppercase tracking-widest text-sm hover:bg-red-500 
-                hover:text-white transition-all">Cancel</button>
+              {/* Buttons */}
+              <div className="flex gap-3 mt-6">
                 <button 
-                   onClick={handleSaveSlider} 
-                   disabled={loading} 
-                   className={`flex-[2] py-4 text-white rounded-2xl font-black uppercase tracking-widest text-sm 
-                    shadow-lg transition-all active:scale-95 disabled:opacity-50 ${isEditing ? 'bg-amber-600 hover:bg-amber-700 shadow-amber-100' : 'bg-blue-600 hover:bg-blue-700 shadow-blue-100'}`}
+                  onClick={resetForm} 
+                  className="flex-1 py-3 bg-slate-200 text-slate-600 rounded-xl font-black uppercase tracking-widest text-sm hover:bg-slate-300 transition-all active:scale-95"
+                >
+                  Discard
+                </button>
+                <button 
+                  onClick={handleSaveSlider} 
+                  disabled={loading} 
+                  className={`flex-[2] py-3 text-white rounded-xl font-black uppercase tracking-widest text-sm
+                     shadow-lg transition-all active:scale-95 disabled:opacity-50  ${
+                    isEditing ? 'bg-amber-600 shadow-amber-100 cursor-pointer' : 'cursor-pointer bg-blue-600 shadow-blue-100'
+                  }`}
                 >
                   {loading ? 'Processing...' : isEditing ? 'Save Changes' : 'Publish Now'}
                 </button>

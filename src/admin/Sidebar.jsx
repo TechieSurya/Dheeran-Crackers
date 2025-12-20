@@ -2,22 +2,29 @@ import {
   CubeIcon,
   ShoppingBagIcon,
   Cog6ToothIcon,
-  HomeIcon,
-} from "@heroicons/react/24/outline"; // Outline icons look cleaner
+} from "@heroicons/react/24/outline";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, PlusCircle, LayoutDashboard } from "lucide-react";
+import { Menu, X, PlusCircle, ChevronDown, ChevronRight, Package, Images, ListChecks } from "lucide-react";
 import { useState } from "react";
 
 const menus = [
-  { name: "Add Product", path: "/admin-dashboard", icon: <PlusCircle className="w-5 h-5" /> },
-  { name: "Products", path: "/admin/products", icon: <CubeIcon className="w-5 h-5" /> },
+  {
+    name: "Product Management",
+    icon: <Package className="w-5 h-5" />,
+    isSubmenu: true,
+    subItems: [
+      { name: "Add Product", path: "/admin-dashboard", icon: <PlusCircle className="w-4 h-4" /> },
+      { name: "Products List", path: "/admin/products", icon: <ListChecks className="w-4 h-4" /> },
+    ],
+  },
   { name: "Orders Management", path: "/admin/orders", icon: <ShoppingBagIcon className="w-5 h-5" /> },
-  { name: "Slider Management", path: "/admin/slider-management", icon: <Cog6ToothIcon className="w-5 h-5" /> },
+  { name: "Slider Management", path: "/admin/slider-management", icon: <Images className="w-5 h-5" /> },
 ];
 
 export default function Sidebar() {
   const location = useLocation();
-  const [open, setOpen] = useState(true); // Default open for better desktop feel
+  const [open, setOpen] = useState(true);
+  const [productMenuOpen, setProductMenuOpen] = useState(true); // Submenu toggle state
 
   return (
     <aside
@@ -47,8 +54,49 @@ export default function Sidebar() {
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 px-4 space-y-2">
+      <nav className="flex-1 px-4 space-y-2 overflow-y-auto">
         {menus.map((item) => {
+          if (item.isSubmenu) {
+            return (
+              <div key={item.name} className="space-y-1">
+                {/* Parent Menu Item */}
+                <button
+                  onClick={() => open && setProductMenuOpen(!productMenuOpen)}
+                  className={`w-full flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-200 group text-slate-500 hover:bg-white hover:text-red-600`}
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="text-slate-400 group-hover:text-red-600">{item.icon}</div>
+                    {open && <span className="font-semibold text-[15px]">{item.name}</span>}
+                  </div>
+                  {open && (productMenuOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />)}
+                </button>
+
+                {/* Submenu Items */}
+                {open && productMenuOpen && (
+                  <div className="ml-6 space-y-1 animate-in slide-in-from-top-2 duration-300">
+                    {item.subItems.map((sub) => {
+                      const isSubActive = location.pathname === sub.path;
+                      return (
+                        <Link
+                          key={sub.name}
+                          to={sub.path}
+                          className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all ${
+                            isSubActive 
+                            ? "text-red-600 bg-red-50 font-bold" 
+                            : "text-slate-500 hover:text-red-600 hover:bg-white"
+                          }`}
+                        >
+                          {sub.icon}
+                          <span className="text-sm">{sub.name}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          }
+
           const isActive = location.pathname === item.path;
           return (
             <Link
@@ -73,7 +121,6 @@ export default function Sidebar() {
                 </span>
               )}
 
-              {/* Tooltip for collapsed state */}
               {!open && (
                 <div className="absolute left-16 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50">
                   {item.name}
