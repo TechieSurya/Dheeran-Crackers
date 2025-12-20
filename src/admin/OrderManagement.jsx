@@ -1,180 +1,207 @@
 // src/admin/OrderManagement.jsx
 import React, { useEffect, useState } from "react";
-// ⚠️ உங்கள் file path-க்கு ஏற்ப db-ஐ import செய்யவும்
 import { db } from "../firebaseConfig";
-// 🆕 தேவைப்படும் Firestore functions-ஐ import செய்யவும்
-import { collection, getDocs, orderBy, query, where, Timestamp } from "firebase/firestore";
+import {
+  collection,
+  getDocs,
+  orderBy,
+  query,
+  where,
+  Timestamp,
+  deleteDoc,
+  doc,
+} from "firebase/firestore";
 import { format } from "date-fns";
+import { X } from "lucide-react";
+import { Search } from "lucide-react";
+
 
 const OrderManagement = () => {
-    const [orders, setOrders] = useState([]);
-    const [loading, setLoading] = useState(true);
-    // 🆕 Date filtering state
-    const [startDate, setStartDate] = useState("");
-    const [endDate, setEndDate] = useState("");
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    const loadOrders = async (start = null, end = null) => {
-        setLoading(true);
-        let q = collection(db, "orders");
-        let queryConstraints = [];
+  const [search, setSearch] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
-        // 1. Date Filtering Logic
-        if (start) {
-            // Start Date: YYYY-MM-DD 00:00:00
-            const startOfDay = new Date(start);
-            startOfDay.setHours(0, 0, 0, 0);
-            queryConstraints.push(where("orderDate", ">=", Timestamp.fromDate(startOfDay)));
-        }
+  const [selectedOrder, setSelectedOrder] = useState(null);
 
-        if (end) {
-            // End Date: YYYY-MM-DD 23:59:59.999
-            const endOfDay = new Date(end);
-            endOfDay.setHours(23, 59, 59, 999);
-            queryConstraints.push(where("orderDate", "<=", Timestamp.fromDate(endOfDay)));
-        }
+  const loadOrders = async () => {
+    setLoading(true);
 
-        // 2. Sorting (orderDate-ஐப் பயன்படுத்தி sort செய்கிறது)
-        queryConstraints.push(orderBy("orderDate", "desc"));
+    try {
+      let constraints = [];
 
-        // 3. Build the final query
-        // ⚠️ குறிப்பு: ஒரே field-ல் where மற்றும் orderBy பயன்படுத்தினால், Firestore Indexing தேவைப்படும்.
-        q = query(q, ...queryConstraints);
+      if (startDate) {
+        const s = new Date(startDate);
+        s.setHours(0, 0, 0, 0);
+        constraints.push(where("orderDate", ">=", Timestamp.fromDate(s)));
+      }
 
-        try {
-            const snap = await getDocs(q);
-            setOrders(
-                snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }))
-            );
-        } catch (error) {
-            console.error("Error fetching orders:", error);
-            alert("Error fetching orders. Check console for required Firestore Composite Indexes.");
-        } finally {
-            setLoading(false);
-        }
-    };
+      if (endDate) {
+        const e = new Date(endDate);
+        e.setHours(23, 59, 59, 999);
+        constraints.push(where("orderDate", "<=", Timestamp.fromDate(e)));
+      }
 
-    useEffect(() => {
-        // Start Date மற்றும் End Date மாறும்போதெல்லாம் ஆர்டர்களை மீண்டும் load செய்கிறது
-        loadOrders(startDate, endDate);
-    }, [startDate, endDate]);
+      constraints.push(orderBy("orderDate", "desc"));
 
-    const handleReset = () => {
-        setStartDate("");
-        setEndDate("");
-    };
+      const q = query(collection(db, "orders"), ...constraints);
+      const snap = await getDocs(q);
 
+      setOrders(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+    } catch (err) {
+      console.log(err);
+      alert("Error loading orders");
+    }
+
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadOrders();
+  }, [startDate, endDate]);
+
+  const rankMap = {};
+  orders.forEach((o, i) => (rankMap[o.id] = i + 1));
+
+  const filtered = orders.filter((o) => {
+    const q = search.toLowerCase();
     return (
-        <div className="p-6 bg-slate-50 min-h-screen font-family">
-            <h1 className="text-3xl font-bold mb-6 text-blue-950">📦 Order Management</h1>
+      o.id.toLowerCase().includes(q) ||
+      o.customer?.name?.toLowerCase().includes(q) ||
+      o.customer?.phone?.includes(q) ||
+      o.customer?.city?.toLowerCase().includes(q)
+    );
+  });
 
-            {/* Date Filter Section */}
-            <div className="bg-white p-6 rounded-xl shadow-sm mb-6 flex flex-wrap items-end gap-4 border border-slate-100">
-                <div>
-                    <label className="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wide">Start Date</label>
-                    <input
-                        type="date"
-                        value={startDate}
-                        onChange={(e) => setStartDate(e.target.value)}
-                        className="p-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-100 text-slate-700"
-                    />
-                </div>
-                <div>
-                    <label className="block text-xs font-bold text-slate-500 mb-1 uppercase tracking-wide">End Date</label>
-                    <input
-                        type="date"
-                        value={endDate}
-                        onChange={(e) => setEndDate(e.target.value)}
-                        className="p-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-100 text-slate-700"
-                    />
-                </div>
-                <button
-                    onClick={handleReset}
-                    className="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-4 py-2.5 rounded-lg transition-colors text-sm"
-                >
-                    Reset Filter
-                </button>
+  const handleDelete = async (id) => {
+    if (!window.confirm("Delete this order?")) return;
+    await deleteDoc(doc(db, "orders", id));
+    alert("Order Deleted!");
+    loadOrders();
+  };
+
+  return (
+    <div className="p-6 bg-slate-50 min-h-screen text-gray-700">
+      <h1 className="text-3xl font-bold text-blue-950 mb-6">📦 Orders List</h1>
+
+      {/* Filters */}
+      <div className="bg-white p-4 rounded-xl flex flex-wrap items-center gap-4  mb-6
+      border border-gray-200">
+        <div className="relative flex-1">
+  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+  <input
+    placeholder="Search by Order ID / Name / Phone / City"
+    className="border p-2 pl-10 rounded-lg w-full border-gray-200"
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+  />
+</div>
+
+        <input type="date" className="border p-2 rounded-lg" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+        <input type="date" className="border p-2 rounded-lg" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+        <button onClick={() => {setSearch(""); setStartDate(""); setEndDate("");}} className="px-3 py-2 bg-slate-200 rounded-lg">Reset</button>
+      </div>
+
+      <div className="grid grid-cols-8 bg-slate-200 py-3 px-2 font-bold
+       rounded-md text-xs uppercase tracking-wide text-slate-700">
+        <span>Order ID</span>
+        
+        <span>Name</span>
+        <span>Phone</span>
+        <span>City</span>
+        <span>Items</span>
+        <span>Total</span>
+        <span>Action</span>
+      </div>
+
+      {loading ? (
+        <div className="p-10 flex justify-center">
+          <div className="h-8 w-8 border-2 border-red-500 rounded-full animate-spin" />
+        </div>
+      ) : filtered.length === 0 ? (
+        <p className="text-center p-6 text-slate-500">No Orders Found</p>
+      ) : (
+        filtered.map((o) => (
+          <div key={o.id} className="grid grid-cols-8 bg-white border py-3 px-2 
+          items-center text-sm text-black border-gray-200">
+            <span className="font-bold text-green-600">{rankMap[o.id]}</span>
+            
+            <span>{o.customer?.name}</span>
+            <span>{o.customer?.phone}</span>
+            <span>{o.customer?.city}</span>
+            <span>{o.products?.length}</span>
+            <span className="text-red-600 font-bold">₹{o.total?.toFixed(2)}</span>
+            <span className="flex gap-3">
+              <button className="text-blue-600 underline" onClick={() => setSelectedOrder(o)}>View</button>
+              <button className="text-red-600 underline" onClick={() => handleDelete(o.id)}>Delete</button>
+            </span>
+          </div>
+        ))
+      )}
+
+      {/* POPUP */}
+      {selectedOrder && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+          <div className="bg-white w-[90%] md:w-[70%] rounded-xl p-6 relative shadow-lg max-h-[90vh] overflow-y-auto">
+            <button className="absolute top-3 right-3 text-slate-500" onClick={() => setSelectedOrder(null)}>
+              <X size={24} />
+            </button>
+
+            <h2 className="text-2xl font-bold text-blue-900 mb-4">Order Details</h2>
+
+            <div className="flex justify-between mb-4 border-b border-gray-200 pb-4">
+              <div>
+                <p className="text-xs text-slate-500">Order No</p>
+                <p className="font-mono font-bold">{rankMap[selectedOrder.id]}</p>
+              </div>
+              <div>
+                <p className="text-xs text-slate-500">Total Amount</p>
+                <p className="text-xl font-bold text-red-600">₹{selectedOrder.total?.toFixed(2)}</p>
+              </div>
+              <div>
+                <p className="text-xs text-slate-500">Ordered On</p>
+                <p className="text-sm font-bold text-slate-700">
+                  {selectedOrder.orderDate?.toDate
+                    ? format(selectedOrder.orderDate.toDate(), "PPP p")
+                    : "N/A"}
+                </p>
+              </div>
             </div>
 
-            {loading ? (
-                <div className="flex items-center justify-center p-12">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-red-600"></div>
-                </div>
-            ) : (
-                <div className="space-y-4">
-                    {orders.length === 0 ? (
-                        <div className="bg-white p-8 rounded-xl border border-dashed border-slate-300 text-center">
-                            <p className="text-slate-400 font-medium">No orders found for the selected dates.</p>
-                        </div>
-                    ) : (
-                        orders.map((order) => (
-                            <div key={order.id} className="border border-slate-100 p-6 rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow">
-                                <div className="flex flex-wrap justify-between items-start mb-4 border-b border-slate-50 pb-4">
-                                    <div>
-                                        <p className="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Order ID</p>
-                                        <p className="font-mono text-blue-900 font-bold bg-blue-50 px-2 py-1 rounded w-fit">{order.id}</p>
-                                    </div>
-                                    <div className="text-right">
-                                        <p className="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Total Amount</p>
-                                        <p className="text-xl font-bold text-red-600">₹{order.total?.toFixed(2) || '0.00'}</p>
-                                    </div>
-                                    <div className="text-right">
-                                        <p className="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Ordered On</p>
-                                        <p className="text-sm font-bold text-slate-700">
-                                            {order.orderDate?.toDate() instanceof Date && !isNaN(order.orderDate?.toDate())
-                                                ? format(order.orderDate.toDate(), 'PPP p')
-                                                : 'N/A'}
-                                        </p>
-                                    </div>
-                                </div>
+            <div className="bg-slate-50 p-4 rounded-lg mb-4">
+              <p className="text-xs font-bold uppercase mb-2 text-slate-500">Customer Details</p>
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <p><b>Name:</b> {selectedOrder.customer?.name}</p>
+                <p><b>Phone:</b> {selectedOrder.customer?.phone}</p>
+                <p><b>Address:</b> {selectedOrder.customer?.address}</p>
+                <p><b>City:</b> {selectedOrder.customer?.city}</p>
+                <p><b>Pincode:</b> {selectedOrder.customer?.pincode}</p>
+              </div>
+            </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
-                                    <div className="bg-slate-50 p-4 rounded-lg">
-                                        <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Customer Details</h4>
-                                        <div className="space-y-2 text-sm">
-                                            <p className="flex justify-between"><span className="text-slate-500">Name:</span> <span className="font-bold text-slate-700">{order.customer?.name}</span></p>
-                                            <p className="flex justify-between"><span className="text-slate-500">Phone:</span> <span className="font-bold text-slate-700">{order.customer?.phone}</span></p>
-                                            <p className="flex justify-between"><span className="text-slate-500">City:</span> <span className="font-bold text-slate-700">{order.customer?.city}</span></p>
-                                            <p className="flex justify-between"><span className="text-slate-500">Pincode:</span> <span className="font-bold text-slate-700">{order.customer?.pincode}</span></p>
-                                        </div>
-                                    </div>
+            <div className="bg-slate-50 p-4 rounded-lg">
+              <div className="flex justify-between mb-2">
+                <p className="text-xs font-bold uppercase text-slate-500">Items</p>
+                <p className="text-xs">{selectedOrder.products?.length} Items</p>
+              </div>
 
-                                    <div className="bg-slate-50 p-4 rounded-lg">
-                                        <h4 className="flex justify-between text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
-                                            <span>Items</span>
-                                            <span>{order.products?.length || 0}</span>
-                                        </h4>
-                                        <div className="space-y-2 max-h-32 overflow-y-auto pr-2 custom-scrollbar">
-                                            {order.products?.map((p, i) => (
-                                                <div key={i} className="flex justify-between text-sm border-b border-slate-100 last:border-0 pb-1 last:pb-0">
-                                                    <span className="text-slate-700 font-medium">{p.name} <span className="text-slate-400 text-xs">x{p.qty}</span></span>
-                                                    <span className="font-bold text-slate-700">₹{p.price}</span>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
+              <div className="space-y-2">
+                {selectedOrder.products?.map((p, i) => (
+                  <div key={i} className="flex justify-between border-b pb-1 text-sm border-gray-200">
+                    <p>{p.name} <span className="text-slate-400">x{p.qty}</span></p>
+                    <p className="font-bold">₹{p.price}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-                                <div className="flex justify-between items-center mt-4 pt-4 border-t border-slate-100">
-                                    <span className={`inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold rounded-full border uppercase tracking-wide
-                                                ${order.orderStatus === 'NEW_WHATSAPP'
-                                            ? 'bg-yellow-50 text-yellow-700 border-yellow-100'
-                                            : 'bg-green-50 text-green-700 border-green-100'}`}
-                                    >
-                                        <span className={`w-2 h-2 rounded-full ${order.orderStatus === 'NEW_WHATSAPP' ? 'bg-yellow-500' : 'bg-green-500'}`}></span>
-                                        {order.orderStatus}
-                                    </span>
-
-                                    <button className="text-sm font-bold text-blue-600 hover:text-blue-800 hover:underline">
-                                        View Full Details
-                                    </button>
-                                </div>
-                            </div>
-                        ))
-                    )}
-                </div>
-            )}
+          </div>
         </div>
-    );
+      )}
+    </div>
+  );
 };
 
 export default OrderManagement;

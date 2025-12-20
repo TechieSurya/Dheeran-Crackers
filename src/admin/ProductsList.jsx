@@ -1,7 +1,7 @@
 // src/admin/ProductsList.jsx
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Trash2, Pencil } from "lucide-react";
+import { Trash2, Pencil, Search } from "lucide-react";
 import { doc, deleteDoc, collection, onSnapshot } from "firebase/firestore";
 import { db } from "../firebaseConfig"; 
 import { useProducts } from "./ProductContext";
@@ -10,11 +10,10 @@ const ProductsList = () => {
   const navigate = useNavigate();
   const { products, loading } = useProducts();
 
-  // Category States
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [searchText, setSearchText] = useState("");
 
-  // Fetch categories from Firestore
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "categories"), (snap) => {
       const list = snap.docs.map((d) => d.data().name);
@@ -42,16 +41,21 @@ const ProductsList = () => {
     }
   };
 
-  if (loading) return <div className="p-8 text-center text-xl font-semibold">Loading Products...</div>;
+  if (loading) 
+    return <div className="p-8 text-center text-xl font-semibold">Loading Products...</div>;
 
-  // Filter products by selected category
-  const filteredProducts = selectedCategory
-    ? products.filter((p) => p.category === selectedCategory)
-    : products;
+  const filteredProducts = products.filter((p) => {
+    const byCategory = selectedCategory ? p.category === selectedCategory : true;
+    const bySearch = searchText
+      ? p.name.toLowerCase().includes(searchText.toLowerCase()) ||
+        p.productCode.toLowerCase().includes(searchText.toLowerCase())
+      : true;
+    return byCategory && bySearch;
+  });
 
   return (
     <div className="p-8 bg-slate-50 min-h-screen">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
         <h1 className="text-3xl font-bold text-blue-950">
           Product Catalog{" "}
           <span className="text-lg font-normal text-slate-500">
@@ -59,22 +63,41 @@ const ProductsList = () => {
           </span>
         </h1>
 
-        {/* CATEGORY DROPDOWN FILTER */}
-        <select
-          value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          className="border border-slate-300 p-2 rounded-lg text-blue-900 font-semibold"
-        >
-          <option value="">All Categories</option>
-          {categories.map((c, idx) => (
-            <option key={idx} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => navigate("/admin-dashboard")}
+            className="bg-blue-900 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-bold shadow"
+          >
+            + Add Product
+          </button>
+
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="Search product..."
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+              className="border border-slate-300 p-2 rounded-lg pl-10 text-blue-900"
+            />
+            <Search size={18} className="absolute top-3 left-3 text-slate-400" />
+          </div>
+
+          <select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className="border border-slate-300 p-2 rounded-lg text-blue-900 font-semibold"
+          >
+            <option value="">All Categories</option>
+            {categories.map((c, idx) => (
+              <option key={idx} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
-      {/* PRODUCTS GRID */}
+      {/* Product Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProducts.map((product) => (
           <div 
