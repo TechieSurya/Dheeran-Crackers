@@ -19,9 +19,8 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="w-full overflow-x-hidden bg-slate-50">
+    <div className="w-full overflow-x-hidden bg-slate-50 pt-24 md:pt-28">
       <Hero />
-      <TrustBadges />
       <Categories />
       <BestSellers />
       <Offers />

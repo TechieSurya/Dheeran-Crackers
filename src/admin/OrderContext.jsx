@@ -1,26 +1,46 @@
-// src/context/OrderContext.jsx
-import { createContext, useContext } from "react";
-// ⚠️ உங்கள் file path-க்கு ஏற்ப db-ஐ import செய்யவும்
-import { db } from "../firebaseConfig"; 
-import { collection, addDoc, Timestamp } from "firebase/firestore";
+import { createContext, useContext, useState, useEffect } from "react";
+import { db } from "../firebaseConfig";
+import { collection, addDoc, Timestamp, getDocs, query, orderBy } from "firebase/firestore";
 
 const OrderContext = createContext();
 
 export const OrderProvider = ({ children }) => {
-    /**
-     * புதிய ஆர்டரை Firebase Firestore-ல் உள்ள "orders" Collection-ல் சேர்க்கிறது.
-     * @param {object} orderData - வாடிக்கையாளர் விவரங்கள் மற்றும் தயாரிப்புகள் உட்பட ஆர்டர் டேட்டா.
-     */
+    const [orders, setOrders] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    const fetchOrders = async () => {
+        setLoading(true);
+        try {
+            const q = query(collection(db, "orders"), orderBy("orderDate", "desc"));
+            const snapshot = await getDocs(q);
+            const ordersData = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...doc.data()
+            }));
+            setOrders(ordersData);
+        } catch (error) {
+            console.error("Error fetching orders:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchOrders();
+    }, []);
+
     const addOrder = async (orderData) => {
         try {
             const docRef = await addDoc(collection(db, "orders"), {
                 ...orderData,
-                orderDate: Timestamp.now(), // ஆர்டர் செய்த நேரத்தை Timestamp-ஆக சேமிக்கிறது
+                orderDate: Timestamp.now(),
                 paymentStatus: "PENDING",
-                orderStatus: "NEW_WHATSAPP", // WhatsApp மூலம் வந்த ஆர்டரைக் குறிக்க
+                orderStatus: "NEW_WHATSAPP",
                 deliveryDate: null,
             });
             console.log("Order saved to Firestore with ID: ", docRef.id);
+            // Refresh orders after adding
+            fetchOrders();
             return { success: true, id: docRef.id };
         } catch (error) {
             console.error("Error saving order to Firestore:", error);
@@ -29,7 +49,7 @@ export const OrderProvider = ({ children }) => {
     };
 
     return (
-        <OrderContext.Provider value={{ addOrder }}>
+        <OrderContext.Provider value={{ orders, loading, fetchOrders, addOrder }}>
             {children}
         </OrderContext.Provider>
     );

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
@@ -8,23 +8,24 @@ import "swiper/css/navigation";
 import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { useNavigate } from "react-router-dom";
-import { Heart, Eye, ShoppingCart, Star } from "lucide-react";
+import { Heart, Eye, ShoppingCart, ArrowRight, Star, Sparkles } from "lucide-react";
 
 import { useProducts } from "../../admin/ProductContext";
 
 export default function BestSellers() {
   const { products, loading } = useProducts();
-  
   const { cart, addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const navigate = useNavigate();
+  const swiperRef = useRef(null);
 
   const isInCart = (id) => cart.some((item) => item.id === id);
 
   if (loading) {
     return (
-      <div className="py-24 text-center font-bold text-xl text-blue-900">
-        Loading Best Sellers...
+      <div className="py-32 text-center">
+        <div className="animate-spin-slow w-12 h-12 border-4 border-slate-200 border-t-slate-800 rounded-full mx-auto mb-4"></div>
+        <p className="text-slate-500 font-medium tracking-wide">Curating best sellers...</p>
       </div>
     );
   }
@@ -38,152 +39,154 @@ export default function BestSellers() {
   };
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden font-family">
+    <section className="py-28 bg-[#fafafa] relative overflow-hidden font-body">
+      {/* Subtle Background Pattern */}
+      <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
+
       <div className="container-custom mx-auto px-6 relative z-10">
 
-        {/* Header */}
-        <div className="text-center mb-16" data-aos="fade-up">
-          <span className="text-red-600 font-bold tracking-widest uppercase text-sm mb-3 block">
-            Customer Favorites
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold  mb-6 text-blue-950">
-            Best Selling <span className="text-red-600">Products</span>
+        {/* Header - Minimalist & Centered */}
+        <div className="text-center mb-20 max-w-3xl mx-auto">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <span className="h-px w-8 bg-black/20"></span>
+            <span className="text-xs font-bold tracking-[0.25em] text-black/60 uppercase">Customer Favorites</span>
+            <span className="h-px w-8 bg-black/20"></span>
+          </div>
+          <h2 className="text-5xl md:text-6xl font-bold text-black mb-6 font-heading tracking-tight">
+            Best <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">Sellers</span>
           </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed">
-            Discover our most loved crackers that bring joy to thousands of
-            families. Premium quality, spectacular effects, and unbeatable prices.
+          <p className="text-slate-500 text-lg font-light leading-relaxed">
+            Discover the crackers that light up celebrations everywhere.
+            Selected for their brilliance, performance, and crowd appeal.
           </p>
         </div>
 
-        {/* Slider */}
-        <Swiper
-          modules={[Pagination, Autoplay, Navigation]}
-          autoplay={{ delay: 3000, disableOnInteraction: false }}
-          loop={true}
-          spaceBetween={30}
-          slidesPerView={1}
-          breakpoints={{
-            640: { slidesPerView: 2 },
-            1024: { slidesPerView: 4 },
-          }}
-          pagination={{ clickable: true, dynamicBullets: true }}
-          className="pb-16 !px-4"
-        >
-          {bestSellers.map((product) => (
-            <SwiperSlide key={product.id} className="h-auto mb-10">
-              <div className="bg-white rounded-2xl overflow-hidden group hover:shadow-2xl
-               transition-all duration-300 border border-slate-100 h-full flex 
-               flex-col relative">
+        {/* Carousel */}
+        <div className="relative">
+          {/* Custom Navigation Buttons */}
+          <button
+            onClick={() => swiperRef.current?.slidePrev()}
+            className="hidden md:flex absolute top-1/2 -left-12 z-20 w-12 h-12 rounded-full bg-white border border-slate-100 items-center justify-center text-slate-400 hover:text-black hover:border-black transition-all duration-300 shadow-sm hover:shadow-lg -translate-y-1/2 group"
+          >
+            <ArrowRight className="rotate-180 group-hover:-translate-x-1 transition-transform" size={20} />
+          </button>
 
-                {/* Discount */}
-                <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
-                  <span className="bg-white/90 backdrop-blur-sm text-blue-900 text-xs 
-                    font-bold px-2 py-1 rounded-md shadow-sm border border-blue-100">
-                    -{product.discount || 30}%
-                  </span>
-                </div>
+          <button
+            onClick={() => swiperRef.current?.slideNext()}
+            className="hidden md:flex absolute top-1/2 -right-12 z-20 w-12 h-12 rounded-full bg-white border border-slate-100 items-center justify-center text-slate-400 hover:text-black hover:border-black transition-all duration-300 shadow-sm hover:shadow-lg -translate-y-1/2 group"
+          >
+            <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
+          </button>
 
-                {/* Wishlist */}
-                <button
-                  onClick={() => toggleWishlist(product)}
-                  className={`absolute top-4 right-4 z-10 w-9 h-9 rounded-full flex
-                     items-center justify-center shadow-md transition-all duration-300 ${
-                    isInWishlist(product.id)
-                      ? "bg-red-50 text-red-600"
-                      : "bg-white text-slate-400 hover:text-red-600 hover:bg-red-50"
-                  }`}
-                >
-                  <Heart
-                    size={18}
-                    className={isInWishlist(product.id) ? "fill-current" : ""}
-                  />
-                </button>
-
-                {/* Image */}
-                <div className="relative h-64 overflow-hidden bg-slate-100 group">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-cover transition-transform 
-                    duration-700 group-hover:scale-110"
-                  />
-
-                  {/* Icons */}
-                  <div className="absolute inset-0 bg-blue-900/20 opacity-0 
-                  group-hover:opacity-100 transition-opacity duration-300 flex 
-                  items-center justify-center gap-3">
-                    <button
-                      className="bg-white text-blue-900 w-10 h-10 rounded-full 
-                      flex items-center justify-center hover:bg-blue-900 hover:text-white transition-all shadow-lg transform translate-y-4 group-hover:translate-y-0 duration-300 delay-75"
-                      title="Quick View"
-                       onClick={(e) => {
-              e.stopPropagation();
-              navigate(`/products/${product.id}`);
+          <Swiper
+            onSwiper={(swiper) => (swiperRef.current = swiper)}
+            modules={[Pagination, Autoplay, Navigation]}
+            autoplay={{ delay: 4000, disableOnInteraction: false }}
+            loop={true}
+            spaceBetween={40}
+            slidesPerView={1}
+            breakpoints={{
+              640: { slidesPerView: 2, spaceBetween: 30 },
+              1024: { slidesPerView: 3, spaceBetween: 40 },
+              1280: { slidesPerView: 4, spaceBetween: 40 },
             }}
-                    >
-                      <Eye size={20} />
-                    </button>
+            pagination={{ clickable: true, dynamicBullets: true }}
+            className="pb-20 !px-4 category-swiper"
+          >
+            {bestSellers.map((product) => (
+              <SwiperSlide key={product.id} className="h-auto">
+                <div
+                  onClick={() => navigate(`/products/${product.id}`)}
+                  className="group bg-white rounded-3xl p-4 cursor-pointer transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.1)] border border-transparent hover:border-black/5 h-full flex flex-col"
+                >
+
+                  {/* Image Area */}
+                  <div className="relative h-[280px] rounded-2xl overflow-hidden bg-slate-50 mb-6">
+                    {/* Badges */}
+                    <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
+                      {product.discount && (
+                        <span className="bg-black text-white text-[10px] font-bold px-3 py-1.5 rounded-full tracking-wider uppercase">
+                          -{product.discount}%
+                        </span>
+                      )}
+                    </div>
+
                     <button
-                      onClick={() => addToCart({ ...product, qty: 1 })}
-                      disabled={isInCart(product.id)}
-                      className={`w-10 h-10 rounded-full flex items-center 
-                        justify-center transition-all shadow-lg transform translate-y-4
-                         group-hover:translate-y-0 duration-300 delay-100 ${
-                        isInCart(product.id)
-                          ? "bg-green-600 text-white"
-                          : "bg-white text-blue-900 hover:bg-red-600 hover:text-white"
-                      }`}
-                      title="Add to Cart"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleWishlist(product);
+                      }}
+                      className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center transition-all duration-300 hover:bg-white shadow-sm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0"
                     >
-                      <ShoppingCart size={20} />
+                      <Heart
+                        size={18}
+                        className={`transition-colors duration-300 ${isInWishlist(product.id) ? "fill-red-500 text-red-500" : "text-black hover:text-red-500"}`}
+                      />
                     </button>
+
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 mix-blend-multiply"
+                    />
+
+                    {/* Quick Action Overlay */}
+                    <div className="absolute inset-x-4 bottom-4 translate-y-[120%] group-hover:translate-y-0 transition-transform duration-300 ease-out z-20">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          addToCart({ ...product, qty: 1 });
+                        }}
+                        disabled={isInCart(product.id)}
+                        className={`w-full py-3 rounded-xl flex items-center justify-center gap-2 text-sm font-bold shadow-lg transition-all ${isInCart(product.id)
+                            ? "bg-green-600 text-white"
+                            : "bg-white text-black hover:bg-black hover:text-white"
+                          }`}
+                      >
+                        {isInCart(product.id) ? (
+                          <>Added to Cart</>
+                        ) : (
+                          <>
+                            <ShoppingCart size={16} /> Add to Cart
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
-                </div>
 
-                {/* Content */}
-                <div className="p-5 flex flex-col flex-1">
-                  <h3 className="font-bold text-blue-950 text-lg mb-2 line-clamp-2 
-                  min-h-[56px] group-hover:text-red-600 transition-colors">
-                    {product.name}
-                  </h3>
-
-                  <div className="mt-auto flex items-end justify-between">
-                    <div>
-                      <span className="text-xs text-slate-400 mb-1 block">Price</span>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xl font-bold text-red-600">
-                          ₹{product.price}
-                        </span>
-                        <span className="text-sm text-slate-400 line-through">
-                          ₹{product.mrp}
-                        </span>
+                  {/* Product Info */}
+                  <div className="flex flex-col flex-1 px-2">
+                    <div className="flex justify-between items-start mb-2">
+                      <p className="text-xs font-bold text-orange-600 uppercase tracking-wider">{product.category}</p>
+                      <div className="flex items-center gap-1">
+                        <Star size={12} className="fill-orange-400 text-orange-400" />
+                        <span className="text-xs font-medium text-slate-500">4.8</span>
                       </div>
                     </div>
-                    <button
-                      onClick={() => addToCart({ ...product, qty: 1 })}
-                      disabled={isInCart(product.id)}
-                      className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
-                        isInCart(product.id)
-                          ? "bg-green-100 text-green-700"
-                          : "bg-slate-100 text-blue-900 hover:bg-blue-900 hover:text-white"
-                      }`}
-                    >
-                      {isInCart(product.id) ? "Added" : "Add"}
-                    </button>
+
+                    <h3 className="text-lg font-bold text-black mb-1 leading-snug group-hover:text-orange-600 transition-colors line-clamp-1">{product.name}</h3>
+
+                    <div className="mt-auto pt-4 flex items-baseline gap-3 border-t border-slate-100">
+                      <span className="text-xl font-bold text-black font-heading">₹{product.price}</span>
+                      {product.mrp && (
+                        <span className="text-sm text-slate-400 line-through">₹{product.mrp}</span>
+                      )}
+                    </div>
                   </div>
+
                 </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
 
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-
-        <div className="text-center mt-8">
+        <div className="text-center mt-16">
           <button
             onClick={goToProducts}
-            className="px-8 py-3 bg-white border border-blue-900 text-blue-900 font-semibold rounded-full hover:bg-blue-900 hover:text-white transition-all shadow-sm hover:shadow-xl"
+            className="inline-flex items-center gap-2 border-b border-black pb-1 text-black font-semibold hover:text-orange-600 hover:border-orange-600 transition-all duration-300 text-lg group"
           >
-            View All Best Sellers
+            Explore All Products
+            <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
           </button>
         </div>
       </div>

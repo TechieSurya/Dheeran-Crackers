@@ -17,3 +17,46 @@
 
   --background-gradient-fireworks: linear-gradient(180deg, #1A1A3D, #D4AF37);
 }
+
+/* Custom Animations */
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-shine {
+  animation: shine 1.5s forwards;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Swiper Customization */
+.category-swiper .swiper-pagination-bullet {
+  background: #cbd5e1 !important; /* slate-300 */
+  opacity: 1 !important;
+  width: 30px;
+  height: 4px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.category-swiper .swiper-pagination-bullet-active {
+  background: #ea580c !important; /* orange-600 */
+  width: 45px;
+}

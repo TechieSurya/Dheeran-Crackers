@@ -1,15 +1,15 @@
 import React from "react";
-import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, MessageCircle, ArrowRight, Heart, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, MessageCircle, ArrowRight, Heart, Send, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { icon: <Facebook size={20} />, href: "#", color: "hover:text-blue-500" },
-    { icon: <Instagram size={20} />, href: "#", color: "hover:text-pink-500" },
-    { icon: <Twitter size={20} />, href: "#", color: "hover:text-sky-400" },
-    { icon: <MessageCircle size={20} />, href: "#", color: "hover:text-green-500" },
+    { icon: <Facebook size={18} />, href: "#", color: "hover:bg-blue-600 hover:text-white text-blue-600 bg-blue-50" },
+    { icon: <Instagram size={18} />, href: "#", color: "hover:bg-pink-600 hover:text-white text-pink-600 bg-pink-50" },
+    { icon: <Twitter size={18} />, href: "#", color: "hover:bg-sky-500 hover:text-white text-sky-500 bg-sky-50" },
+    { icon: <MessageCircle size={18} />, href: "#", color: "hover:bg-green-500 hover:text-white text-green-500 bg-green-50" },
   ];
 
   const quickLinks = [
@@ -17,7 +17,7 @@ const Footer = () => {
     { name: "Shop All", path: "/products" },
     { name: "About Us", path: "/about" },
     { name: "Contact", path: "/contact" },
-    { name: "My Account", path: "/admin-login" },
+    { name: "Admin Login", path: "/admin-login" },
   ];
 
   const supportLinks = [
@@ -29,129 +29,127 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#020617] text-gray-300 font-body relative overflow-hidden pt-20 border-t border-slate-800">
-      {/* Background Decor */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 via-orange-500 to-red-600"></div>
-      <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
-      <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-orange-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+    <footer className="bg-white border-t border-slate-200 font-sans pt-16 pb-8 relative overflow-hidden">
 
-      <div className="container-custom mx-auto px-6 pb-12 grid gap-12 md:grid-cols-2 lg:grid-cols-4 relative z-10">
+      {/* Decorative Background */}
+      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-orange-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
 
-        {/* Brand Column */}
-        <div className="space-y-6">
-          <Link to="/" className="inline-block">
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent font-heading">
-              NewCrackers
-            </h2>
-          </Link>
-          <p className="text-slate-400 leading-relaxed">
-            Experience the magic of premium fireworks. We deliver joy, safety, and spectacular celebrations directly to your doorstep with our curated collection of crackers.
-          </p>
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
 
-          <div className="flex gap-4">
-            {socialLinks.map((social, index) => (
-              <a
-                key={index}
-                href={social.href}
-                className={`w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:bg-slate-700 ${social.color}`}
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
-        </div>
+          {/* Brand Column */}
+          <div className="space-y-6">
+            <Link to="/" className="inline-block group">
+              <h2 className="text-2xl font-black bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent tracking-tight group-hover:opacity-80 transition-opacity">
+                Dheeran Crackers
+              </h2>
+            </Link>
+            <p className="text-slate-500 leading-relaxed text-sm font-medium pr-4">
+              Premium fireworks for your special celebrations. We deliver joy, safety, and spectacular moments directly to your doorstep.
+            </p>
 
-        {/* Quick Links */}
-        <div>
-          <h3 className="text-xl font-semibold text-white mb-6 relative inline-block">
-            Quick Links
-            <span className="absolute -bottom-2 left-0 w-12 h-1 bg-orange-500 rounded-full"></span>
-          </h3>
-          <ul className="space-y-3">
-            {quickLinks.map((link, i) => (
-              <li key={i}>
-                <Link to={link.path} className="flex items-center gap-2 hover:text-orange-400 transition-colors group">
-                  <ArrowRight size={14} className="text-slate-600 group-hover:text-orange-500 transition-colors" />
-                  {link.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Support */}
-        <div>
-          <h3 className="text-xl font-semibold text-white mb-6 relative inline-block">
-            Support
-            <span className="absolute -bottom-2 left-0 w-12 h-1 bg-blue-500 rounded-full"></span>
-          </h3>
-          <ul className="space-y-3">
-            {supportLinks.map((link, i) => (
-              <li key={i}>
-                <a href={link.path} className="flex items-center gap-2 hover:text-blue-400 transition-colors group">
-                  <ArrowRight size={14} className="text-slate-600 group-hover:text-blue-500 transition-colors" />
-                  {link.name}
+            <div className="flex gap-3">
+              {socialLinks.map((social, index) => (
+                <a
+                  key={index}
+                  href={social.href}
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:-translate-y-1 shadow-sm ${social.color}`}
+                >
+                  {social.icon}
                 </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Newsletter & Contact */}
-        <div>
-          <h3 className="text-xl font-semibold text-white mb-6 relative inline-block">
-            Get in Touch
-            <span className="absolute -bottom-2 left-0 w-12 h-1 bg-red-500 rounded-full"></span>
-          </h3>
-
-          <div className="space-y-4 mb-8">
-            <p className="flex items-start gap-3 text-slate-400 hover:text-white transition-colors">
-              <MapPin size={20} className="text-orange-500 shrink-0 mt-1" />
-              <span>123 Firework Street, Sivakasi,<br />Tamil Nadu, India - 626123</span>
-            </p>
-            <p className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
-              <Phone size={20} className="text-orange-500 shrink-0" />
-              <span>+91 98765 43210</span>
-            </p>
-            <p className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
-              <Mail size={20} className="text-orange-500 shrink-0" />
-              <span>support@newcrackers.com</span>
-            </p>
+              ))}
+            </div>
           </div>
 
+          {/* Quick Links */}
           <div>
-            <h4 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider">Subscribe to Newsletter</h4>
-            <form className="flex gap-2">
-              <input
-                type="email"
-                placeholder="Your email..."
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-orange-500 transition-colors"
-                required
-              />
-              <button
-                type="submit"
-                className="bg-gradient-to-r from-orange-500 to-red-600 p-2 rounded-lg text-white hover:shadow-lg hover:shadow-orange-500/30 transition-all active:scale-95"
-              >
-                <Send size={18} />
-              </button>
-            </form>
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-6 border-b border-slate-100 pb-2 inline-block">
+              Explore
+            </h3>
+            <ul className="space-y-3">
+              {quickLinks.map((link, i) => (
+                <li key={i}>
+                  <Link to={link.path} className="flex items-center gap-2 text-slate-500 hover:text-orange-600 transition-colors font-medium text-sm group">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-200 group-hover:bg-orange-500 transition-colors"></span>
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div>
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-6 border-b border-slate-100 pb-2 inline-block">
+              Support
+            </h3>
+            <ul className="space-y-3">
+              {supportLinks.map((link, i) => (
+                <li key={i}>
+                  <a href={link.path} className="flex items-center gap-2 text-slate-500 hover:text-blue-600 transition-colors font-medium text-sm group">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-200 group-hover:bg-blue-600 transition-colors"></span>
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-6 border-b border-slate-100 pb-2 inline-block">
+              Contact Us
+            </h3>
+
+            <div className="space-y-4 mb-8">
+              <a href="#" className="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group">
+                <div className="w-8 h-8 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  <MapPin size={16} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-xs uppercase mb-1">Visit Us</h4>
+                  <p className="text-slate-500 text-xs font-medium leading-relaxed">
+                    123 Firework Street, Sivakasi,<br />Tamil Nadu - 626123
+                  </p>
+                </div>
+              </a>
+
+              <a href="tel:+919876543210" className="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group">
+                <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  <Phone size={16} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-xs uppercase mb-1">Call Us</h4>
+                  <span className="text-slate-400 font-bold text-sm group-hover:text-blue-600 transition-colors">+91 98765 43210</span>
+                </div>
+              </a>
+            </div>
+
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+              <h4 className="text-xs font-bold text-slate-900 mb-2">Subscribe to offers</h4>
+              <form className="flex gap-2 relative">
+                <input
+                  type="email"
+                  placeholder="Email address"
+                  className="w-full bg-white border border-slate-200 rounded-lg pl-3 pr-10 py-2.5 text-xs font-bold outline-none focus:border-slate-400 transition-all placeholder:text-slate-400 text-slate-700"
+                />
+                <button className="absolute right-1 top-1 bottom-1 bg-slate-900 text-white p-1.5 rounded-md hover:bg-black transition-colors">
+                  <ArrowRight size={14} />
+                </button>
+              </form>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-slate-800 bg-[#00040f]">
-        <div className="container-custom mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
-          <p className="flex items-center gap-1">
-            © {currentYear} New Crackers. Made with <Heart size={14} className="text-red-500 fill-red-500 animate-pulse" /> in India.
+        {/* Bottom Bar */}
+        <div className="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs font-bold text-slate-400 flex items-center gap-1">
+            © {currentYear} Dheeran Crackers. Made with <Heart size={12} className="text-rose-500 fill-rose-500" /> in India.
           </p>
-          <div className="flex gap-4">
-            {/* Payment Icons Placeholder */}
-            <span className="hover:text-white cursor-pointer transition-colors">Privacy</span>
-            <span className="w-px h-4 bg-slate-700"></span>
-            <span className="hover:text-white cursor-pointer transition-colors">Terms</span>
-            <span className="w-px h-4 bg-slate-700"></span>
-            <span className="hover:text-white cursor-pointer transition-colors">Sitemap</span>
+          <div className="flex items-center gap-6">
+            <Link to="#" className="text-xs font-bold text-slate-400 hover:text-slate-900 transition-colors">Privacy Policy</Link>
+            <Link to="#" className="text-xs font-bold text-slate-400 hover:text-slate-900 transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

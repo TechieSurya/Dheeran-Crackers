@@ -8,7 +8,7 @@ import AboutTestimonial from './AboutTestimonial'
 
 const Aboutpage = () => {
   return (
-    <div>
+    <div className="pt-24 md:pt-28">
       <AboutBanner />
       <WhoWeAre />
       <QualitySafety />

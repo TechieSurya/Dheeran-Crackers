@@ -6,7 +6,7 @@ import ContactMap from './ContactMap'
 
 const ContactPage = () => {
   return (
-    <div>
+    <div className="pt-24 md:pt-28">
       <ContactBanner />
       <ContactInfo />
       <ContactForm />

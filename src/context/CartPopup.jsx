@@ -60,7 +60,7 @@ const CartPopup = () => {
   const whatsappNumber = "919500694734";
 
   const whatsappMessage = `
-🧨 *NEW CRACKERS ORDER* 🧨
+🧨 *DHEERAN CRACKERS ORDER* 🧨
 
 👤 *Name:* ${customerDetails.name}
 📞 *Phone:* ${customerDetails.phone}
@@ -71,13 +71,13 @@ const CartPopup = () => {
 
 🛒 *Products:*
 ${cart
-  .map(
-    (item, i) =>
-      `${i + 1}. ${item.name} × ${item.qty} = ₹${(
-        item.price * item.qty
-      ).toFixed(2)}`
-  )
-  .join("\n")}
+      .map(
+        (item, i) =>
+          `${i + 1}. ${item.name} × ${item.qty} = ₹${(
+            item.price * item.qty
+          ).toFixed(2)}`
+      )
+      .join("\n")}
 
 💰 *Subtotal:* ₹${subtotal.toFixed(2)}
 🚚 *Shipping:* ₹${shipping.toFixed(2)}
@@ -98,7 +98,7 @@ ${cart
   return (
     <div className="fixed inset-0 z-[1000] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 md:p-4 font-sans">
       <div className="bg-[#f8fafc] w-full max-w-6xl h-[95vh] md:h-[88vh] rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col border border-white/20">
-        
+
         {/* HEADER */}
         <div className="flex items-center justify-between px-8 py-5 bg-slate-900 text-white">
           <div className="flex items-center gap-4">
@@ -112,8 +112,8 @@ ${cart
               </span>
             </div>
           </div>
-          <button 
-            onClick={() => setOpenCart(false)} 
+          <button
+            onClick={() => setOpenCart(false)}
             className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-red-600 transition-all cursor-pointer"
           >
             <X size={20} />
@@ -122,17 +122,17 @@ ${cart
 
         {/* BODY */}
         <div className="flex flex-1 flex-col md:flex-row overflow-hidden">
-          
+
           {/* LEFT SECTION: CART ITEMS */}
           <div className="flex-1 p-6 md:p-8 overflow-y-auto bg-white">
             <h2 className="text-xl font-black text-slate-800 mb-6 flex items-center gap-2">
-               Your Cart Items
+              Your Cart Items
             </h2>
 
             {cart.length === 0 ? (
               <div className="h-full flex flex-col justify-center items-center text-center">
                 <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4 text-slate-300">
-                   <ShoppingBag size={40} />
+                  <ShoppingBag size={40} />
                 </div>
                 <p className="text-slate-500 font-bold mb-4 tracking-tight">Your cart feels a bit light!</p>
                 <button
@@ -205,7 +205,7 @@ ${cart
               <InputField icon={User} label="Full Name *" name="name" placeholder="Enter your name" value={customerDetails.name} onChange={handleCustomerChange} />
               <InputField icon={Phone} label="Phone Number *" name="phone" placeholder="Enter phone number" value={customerDetails.phone} onChange={handleCustomerChange} />
               <InputField icon={Mail} label="Email Address" name="email" placeholder="Optional" value={customerDetails.email} onChange={handleCustomerChange} />
-              
+
               <div className="grid grid-cols-2 gap-3">
                 <InputField icon={Building2} label="City / Town *" name="city" placeholder="City" value={customerDetails.city} onChange={handleCustomerChange} />
                 <InputField icon={MapPin} label="Pincode" name="pincode" placeholder="6xxxxx" value={customerDetails.pincode} onChange={handleCustomerChange} />
@@ -268,10 +268,9 @@ ${cart
                 setOpenCart(false);
               }}
               className={`w-full py-4 rounded-[1.5rem] font-black text-lg transition-all shadow-xl
-                ${
-                  isFormValid
-                    ? "bg-green-600 hover:bg-green-700 text-white shadow-green-200 active:scale-95"
-                    : "bg-slate-200 text-slate-400 cursor-not-allowed shadow-none"
+                ${isFormValid
+                  ? "bg-green-600 hover:bg-green-700 text-white shadow-green-200 active:scale-95"
+                  : "bg-slate-200 text-slate-400 cursor-not-allowed shadow-none"
                 }`}
             >
               Order via WhatsApp

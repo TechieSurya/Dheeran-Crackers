@@ -19,8 +19,10 @@ import ProtectedRoute from "./admin/ProtectedRoute";
 import SliderManagement from "./admin/SliderManagement";
 import AddProduct from "./admin/AddProduct";
 import ProductsList from "./admin/ProductsList";
-
+import Dashboard from "./admin/Dashboard";
 import { AuthProvider } from "./admin/AuthContext";
+
+
 import { CartProvider } from "./context/CartContext";
 import { ProductProvider } from "./admin/ProductContext";
 import { OrderProvider } from "./admin/OrderContext";
@@ -35,6 +37,88 @@ const ScrollToTopOnNavigate = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+};
+
+const AppContent = () => {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith("/admin");
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      {!isAdminRoute && <Navbar />}
+
+      <main className="flex-grow">
+        <Routes>
+          {/* PUBLIC */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<Aboutpage />} />
+          <Route path="/products" element={<ProductPage />} />
+          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/admin-login" element={<Login />} />
+
+          {/* ADMIN */}
+          <Route
+            path="/admin-dashboard"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <Dashboard />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/add-product"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <AddProduct />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/slider-management"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <SliderManagement />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/products"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <ProductsList />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/orders"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <OrderManagement />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </main>
+
+      {!isAdminRoute && <Footer />}
+      <ScrollToTop />
+    </div>
+  );
 };
 
 function App() {
@@ -56,71 +140,7 @@ function App() {
           <CartProvider>
             <WishlistProvider>
               <ProductProvider>
-
-                <div className="flex flex-col min-h-screen">
-                  <Navbar />
-
-                  <main className="flex-grow">
-                    <Routes>
-                      {/* PUBLIC */}
-                      <Route path="/" element={<Home />} />
-                      <Route path="/about" element={<Aboutpage />} />
-                      <Route path="/products" element={<ProductPage />} />
-                      <Route path="/products/:id" element={<ProductDetails />} />
-                      <Route path="/contact" element={<ContactPage />} />
-                      <Route path="/admin-login" element={<Login />} />
-
-                      {/* ADMIN */}
-                      <Route
-                        path="/admin-dashboard"
-                        element={
-                          <ProtectedRoute>
-                            <Layout>
-                              <AddProduct />
-                            </Layout>
-                          </ProtectedRoute>
-                        }
-                      />
-
-                      <Route
-                        path="/admin/slider-management"
-                        element={
-                          <ProtectedRoute>
-                            <Layout>
-                              <SliderManagement />
-                            </Layout>
-                          </ProtectedRoute>
-                        }
-                      />
-
-                      <Route
-                        path="/admin/products"
-                        element={
-                          <ProtectedRoute>
-                            <Layout>
-                              <ProductsList />
-                            </Layout>
-                          </ProtectedRoute>
-                        }
-                      />
-
-                      <Route
-                        path="/admin/orders"
-                        element={
-                          <ProtectedRoute>
-                            <Layout>
-                              <OrderManagement />
-                            </Layout>
-                          </ProtectedRoute>
-                        }
-                      />
-                    </Routes>
-                  </main>
-
-                  <Footer />
-                  <ScrollToTop />
-                </div>
-
+                <AppContent />
               </ProductProvider>
             </WishlistProvider>
           </CartProvider>
